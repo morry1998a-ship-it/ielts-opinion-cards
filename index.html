@@ -1,0 +1,1545 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#203e35">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>雅思观点库 · 手机背诵</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f3efe5;
+      --bg-strong: #e9e2d3;
+      --surface: #fffdf8;
+      --surface-soft: #f7f3ea;
+      --ink: #1c2d27;
+      --muted: #6e756d;
+      --line: #ddd6c8;
+      --accent: #2f6755;
+      --accent-dark: #203e35;
+      --accent-soft: #dfeae3;
+      --gold: #bd7a2c;
+      --gold-soft: #f7ead7;
+      --red: #a64c43;
+      --red-soft: #f7e3de;
+      --blue-soft: #e1ebf3;
+      --blue: #315f7c;
+      --shadow: 0 18px 50px rgba(38, 54, 46, 0.10);
+      --shadow-soft: 0 8px 24px rgba(38, 54, 46, 0.07);
+      --radius: 24px;
+      font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      min-height: 100%;
+      background: var(--bg);
+    }
+
+    body {
+      min-height: 100%;
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 0%, rgba(47, 103, 85, 0.12), transparent 30rem),
+        radial-gradient(circle at 100% 16%, rgba(189, 122, 44, 0.10), transparent 24rem),
+        linear-gradient(180deg, #f8f4eb 0%, var(--bg) 58%, #eee8dc 100%);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    button,
+    select,
+    input {
+      font: inherit;
+    }
+
+    button {
+      color: inherit;
+    }
+
+    button,
+    select {
+      min-height: 44px;
+    }
+
+    button,
+    select,
+    input,
+    [role="tab"] {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button:focus-visible,
+    select:focus-visible,
+    input:focus-visible,
+    [tabindex="0"]:focus-visible {
+      outline: 3px solid rgba(47, 103, 85, 0.3);
+      outline-offset: 2px;
+    }
+
+    .app {
+      width: min(100%, 780px);
+      margin: 0 auto;
+      padding: max(22px, env(safe-area-inset-top)) 22px max(34px, env(safe-area-inset-bottom));
+    }
+
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 50px;
+      height: 50px;
+      flex: 0 0 auto;
+      place-items: center;
+      border-radius: 17px 17px 17px 6px;
+      color: #fffdf8;
+      background: var(--accent-dark);
+      box-shadow: 0 10px 24px rgba(32, 62, 53, 0.2);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .eyebrow {
+      margin: 0 0 2px;
+      color: var(--muted);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Songti SC", serif;
+      font-size: clamp(24px, 6vw, 34px);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.08;
+    }
+
+    .header-progress {
+      flex: 0 0 auto;
+      padding: 8px 12px;
+      border: 1px solid rgba(47, 103, 85, 0.16);
+      border-radius: 999px;
+      color: var(--accent-dark);
+      background: rgba(255, 253, 248, 0.72);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      backdrop-filter: blur(12px);
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      width: min(100%, 330px);
+      margin-bottom: 16px;
+      padding: 4px;
+      border: 1px solid rgba(28, 45, 39, 0.08);
+      border-radius: 15px;
+      background: rgba(255, 253, 248, 0.62);
+    }
+
+    .tab {
+      border: 0;
+      border-radius: 11px;
+      color: var(--muted);
+      background: transparent;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab[aria-selected="true"] {
+      color: #fffdf8;
+      background: var(--accent-dark);
+      box-shadow: 0 6px 14px rgba(32, 62, 53, 0.16);
+    }
+
+    .filter-card {
+      padding: 14px;
+      border: 1px solid rgba(28, 45, 39, 0.08);
+      border-radius: 19px;
+      background: rgba(255, 253, 248, 0.7);
+      box-shadow: var(--shadow-soft);
+      backdrop-filter: blur(14px);
+    }
+
+    .filter-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 10px;
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .field span {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    select,
+    .search-input {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      color: var(--ink);
+      background: var(--surface);
+      font-size: 15px;
+    }
+
+    select {
+      padding: 0 34px 0 12px;
+      appearance: none;
+      background-image:
+        linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+        linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+      background-position:
+        calc(100% - 18px) 19px,
+        calc(100% - 13px) 19px;
+      background-size: 5px 5px, 5px 5px;
+      background-repeat: no-repeat;
+    }
+
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      flex: 1 1 auto;
+      min-width: 0;
+      padding: 3px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+    }
+
+    .segmented button {
+      min-height: 38px;
+      padding: 0 7px;
+      border: 0;
+      border-radius: 9px;
+      color: var(--muted);
+      background: transparent;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .segmented button[aria-pressed="true"] {
+      color: var(--ink);
+      background: var(--surface);
+      box-shadow: 0 2px 8px rgba(28, 45, 39, 0.09);
+    }
+
+    .tool-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-width: 48px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      color: var(--muted);
+      background: var(--surface);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .tool-button[aria-pressed="true"] {
+      border-color: rgba(47, 103, 85, 0.24);
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+    }
+
+    .session-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 32px;
+      gap: 12px;
+      padding: 12px 3px 7px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .link-button {
+      min-height: 32px;
+      padding: 0;
+      border: 0;
+      color: var(--accent);
+      background: transparent;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .flashcard {
+      position: relative;
+      display: flex;
+      min-height: 390px;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid rgba(28, 45, 39, 0.09);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(255, 253, 248, 0.96)),
+        var(--surface);
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .flashcard::before {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 150px;
+      height: 150px;
+      border-radius: 0 0 0 150px;
+      background: radial-gradient(circle at top right, rgba(47, 103, 85, 0.09), transparent 70%);
+      content: "";
+      pointer-events: none;
+    }
+
+    .flashcard:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 22px 54px rgba(38, 54, 46, 0.12);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 18px 0;
+    }
+
+    .chips {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 25px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      font-size: 11px;
+      font-weight: 650;
+      line-height: 1.25;
+    }
+
+    .usage-chip {
+      color: var(--muted);
+      background: var(--surface-soft);
+    }
+
+    .usage-chip.usage-short {
+      color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .usage-chip.usage-opinion {
+      color: #37655e;
+      background: #def2ed;
+    }
+
+    .usage-chip.usage-benefit {
+      color: #386643;
+      background: #e3f1e2;
+    }
+
+    .usage-chip.usage-drawback {
+      color: var(--red);
+      background: var(--red-soft);
+    }
+
+    .usage-chip.usage-reason {
+      color: var(--gold);
+      background: var(--gold-soft);
+    }
+
+    .star-button {
+      display: grid;
+      width: 44px;
+      height: 44px;
+      flex: 0 0 auto;
+      place-items: center;
+      border: 0;
+      border-radius: 50%;
+      color: #a99e8b;
+      background: transparent;
+      cursor: pointer;
+      font-size: 24px;
+      line-height: 1;
+    }
+
+    .star-button[aria-pressed="true"] {
+      color: var(--gold);
+      background: var(--gold-soft);
+    }
+
+    .prompt-zone {
+      display: flex;
+      flex: 1 1 auto;
+      flex-direction: column;
+      justify-content: center;
+      padding: 26px 26px 18px;
+      text-align: center;
+    }
+
+    .prompt-label,
+    .answer-label {
+      margin-bottom: 12px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 650;
+      letter-spacing: 0.08em;
+    }
+
+    .prompt-text {
+      max-width: 660px;
+      margin: 0 auto;
+      font-family: Georgia, "Songti SC", STSong, serif;
+      font-size: clamp(24px, 6.4vw, 38px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.45;
+      text-wrap: balance;
+      overflow-wrap: anywhere;
+    }
+
+    .prompt-text.english-prompt {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(23px, 5.8vw, 35px);
+      letter-spacing: -0.015em;
+    }
+
+    .card-hint {
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .answer-zone {
+      position: relative;
+      margin: 0 18px 6px;
+      padding: 20px 14px 16px;
+      border-top: 1px solid var(--line);
+      text-align: center;
+      animation: reveal 220ms ease-out both;
+    }
+
+    .answer-label {
+      margin-bottom: 9px;
+      color: var(--accent);
+    }
+
+    .answer-text {
+      max-width: 660px;
+      margin: 0 auto;
+      color: var(--accent-dark);
+      font-family: Georgia, "Songti SC", STSong, serif;
+      font-size: clamp(20px, 5.1vw, 29px);
+      font-weight: 700;
+      line-height: 1.55;
+      text-wrap: balance;
+      overflow-wrap: anywhere;
+    }
+
+    .answer-text.english-answer {
+      font-family: Georgia, "Times New Roman", serif;
+      letter-spacing: -0.01em;
+    }
+
+    .speak-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 38px;
+      margin-top: 12px;
+      padding: 0 13px;
+      border: 1px solid rgba(47, 103, 85, 0.18);
+      border-radius: 999px;
+      color: var(--accent);
+      background: rgba(223, 234, 227, 0.55);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .card-footer {
+      display: grid;
+      gap: 8px;
+      padding: 8px 18px 18px;
+    }
+
+    .progress-copy {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .progress-track {
+      height: 5px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: var(--bg-strong);
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: inherit;
+      background: var(--accent);
+      transition: width 220ms ease;
+    }
+
+    .status-pill[data-status="mastered"] {
+      color: #386643;
+    }
+
+    .status-pill[data-status="reviewing"] {
+      color: var(--gold);
+    }
+
+    .actions {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .answer-actions {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 10px;
+    }
+
+    .action-button {
+      min-height: 52px;
+      padding: 0 16px;
+      border-radius: 15px;
+      font-size: 15px;
+      font-weight: 650;
+      cursor: pointer;
+      transition: transform 120ms ease, background 120ms ease;
+    }
+
+    .action-button:active {
+      transform: scale(0.985);
+    }
+
+    .action-button.primary {
+      border: 1px solid var(--accent-dark);
+      color: #fffdf8;
+      background: var(--accent-dark);
+      box-shadow: 0 10px 24px rgba(32, 62, 53, 0.18);
+    }
+
+    .action-button.review {
+      border: 1px solid var(--line);
+      color: var(--gold);
+      background: var(--surface);
+    }
+
+    .action-button.master {
+      border: 1px solid rgba(47, 103, 85, 0.2);
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+    }
+
+    .empty-state {
+      padding: 48px 24px;
+      border: 1px dashed var(--line);
+      border-radius: var(--radius);
+      color: var(--muted);
+      background: rgba(255, 253, 248, 0.55);
+      text-align: center;
+    }
+
+    .empty-state strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--ink);
+      font-size: 18px;
+    }
+
+    .search-box {
+      position: relative;
+      margin-bottom: 12px;
+    }
+
+    .search-input {
+      min-height: 48px;
+      padding: 0 15px 0 42px;
+      font-size: 16px;
+    }
+
+    .search-icon {
+      position: absolute;
+      top: 50%;
+      left: 15px;
+      width: 16px;
+      height: 16px;
+      border: 2px solid var(--muted);
+      border-radius: 50%;
+      transform: translateY(-58%);
+      pointer-events: none;
+    }
+
+    .search-icon::after {
+      position: absolute;
+      right: -5px;
+      bottom: -4px;
+      width: 6px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--muted);
+      content: "";
+      transform: rotate(45deg);
+    }
+
+    .list-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 2px 3px 10px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .phrase-list {
+      display: grid;
+      gap: 9px;
+    }
+
+    .phrase-row {
+      display: grid;
+      grid-template-columns: 6px minmax(0, 1fr) auto;
+      align-items: start;
+      gap: 12px;
+      width: 100%;
+      padding: 15px 15px 14px;
+      border: 1px solid rgba(28, 45, 39, 0.08);
+      border-radius: 16px;
+      color: var(--ink);
+      background: rgba(255, 253, 248, 0.76);
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .phrase-row:hover {
+      background: var(--surface);
+    }
+
+    .row-status {
+      width: 6px;
+      height: 6px;
+      margin-top: 7px;
+      border-radius: 50%;
+      background: #b9b3a5;
+    }
+
+    .row-status.mastered {
+      background: var(--accent);
+    }
+
+    .row-status.reviewing {
+      background: var(--gold);
+    }
+
+    .row-copy {
+      min-width: 0;
+    }
+
+    .row-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 600;
+    }
+
+    .row-chinese {
+      font-size: 15px;
+      font-weight: 650;
+      line-height: 1.5;
+    }
+
+    .row-english {
+      margin-top: 4px;
+      color: var(--muted);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .row-star {
+      color: #aaa192;
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .row-star.active {
+      color: var(--gold);
+    }
+
+    .load-more {
+      width: 100%;
+      min-height: 46px;
+      margin-top: 12px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      color: var(--accent);
+      background: var(--surface);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .page-footer {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 11px;
+      text-align: center;
+    }
+
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: max(20px, env(safe-area-inset-bottom));
+      left: 20px;
+      z-index: 20;
+      width: min(360px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 12px 16px;
+      border-radius: 14px;
+      color: #fffdf8;
+      background: rgba(28, 45, 39, 0.94);
+      box-shadow: 0 14px 36px rgba(28, 45, 39, 0.2);
+      font-size: 13px;
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 160ms ease, transform 160ms ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    @keyframes reveal {
+      from {
+        opacity: 0;
+        transform: translateY(7px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .app {
+        padding-right: 15px;
+        padding-left: 15px;
+      }
+
+      .hero {
+        margin-bottom: 16px;
+      }
+
+      .brand-mark {
+        width: 46px;
+        height: 46px;
+      }
+
+      .header-progress {
+        padding: 7px 10px;
+        font-size: 11px;
+      }
+
+      .filter-card {
+        padding: 12px;
+      }
+
+      .toolbar-row {
+        flex-wrap: wrap;
+      }
+
+      .segmented {
+        flex-basis: 100%;
+      }
+
+      .tool-button {
+        flex: 1;
+      }
+
+      .flashcard {
+        min-height: 360px;
+      }
+
+      .prompt-zone {
+        padding: 22px 18px 16px;
+      }
+
+      .prompt-text {
+        font-size: clamp(23px, 7.6vw, 31px);
+      }
+
+      .prompt-text.english-prompt {
+        font-size: clamp(22px, 6.9vw, 29px);
+      }
+
+      .answer-text {
+        font-size: clamp(19px, 6.3vw, 26px);
+      }
+
+      .card-head,
+      .card-footer {
+        padding-right: 15px;
+        padding-left: 15px;
+      }
+
+      .answer-zone {
+        margin-right: 15px;
+        margin-left: 15px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .header-progress {
+        display: none;
+      }
+
+      .filter-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .segmented button {
+        padding: 0 4px;
+        font-size: 11px;
+      }
+
+      .answer-actions {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color-scheme: dark;
+        --bg: #111815;
+        --bg-strong: #28322d;
+        --surface: #19231f;
+        --surface-soft: #202c27;
+        --ink: #edf4ef;
+        --muted: #a6b0a9;
+        --line: #36433c;
+        --accent: #7fb39e;
+        --accent-dark: #b6ddca;
+        --accent-soft: #263e35;
+        --gold: #dfa85e;
+        --gold-soft: #3b2e1d;
+        --red: #e0a098;
+        --red-soft: #3d2724;
+        --blue-soft: #22343f;
+        --blue: #9ccbe8;
+        --shadow: 0 18px 50px rgba(0, 0, 0, 0.3);
+        --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.23);
+      }
+
+      body {
+        background:
+          radial-gradient(circle at 8% 0%, rgba(127, 179, 158, 0.12), transparent 30rem),
+          radial-gradient(circle at 100% 16%, rgba(223, 168, 94, 0.08), transparent 24rem),
+          linear-gradient(180deg, #131c18 0%, var(--bg) 58%, #0d1411 100%);
+      }
+
+      .brand-mark {
+        color: #15221d;
+        background: #b6ddca;
+      }
+
+      .tab[aria-selected="true"] {
+        color: #15221d;
+        background: #b6ddca;
+      }
+
+      .flashcard {
+        background:
+          linear-gradient(145deg, rgba(32, 44, 39, 0.95), rgba(25, 35, 31, 0.98)),
+          var(--surface);
+      }
+
+      .action-button.primary {
+        border-color: #b6ddca;
+        color: #15221d;
+        background: #b6ddca;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">观</div>
+        <div>
+          <p class="eyebrow">IELTS ESSAY PHRASES</p>
+          <h1>观点库</h1>
+        </div>
+      </div>
+      <div class="header-progress"><span id="global-mastered">0</span> / 600 已掌握</div>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="学习模式">
+      <button class="tab" id="study-tab" type="button" role="tab" aria-controls="study-panel" aria-selected="true">抽背模式</button>
+      <button class="tab" id="list-tab" type="button" role="tab" aria-controls="list-panel" aria-selected="false">全部目录</button>
+    </nav>
+
+    <section id="study-panel" role="tabpanel" aria-labelledby="study-tab">
+      <div class="filter-card">
+        <div class="filter-grid">
+          <label class="field">
+            <span>话题</span>
+            <select id="category-select" aria-label="筛选话题"></select>
+          </label>
+          <label class="field">
+            <span>用法</span>
+            <select id="usage-select" aria-label="筛选用法"></select>
+          </label>
+        </div>
+        <div class="toolbar-row">
+          <div class="segmented" aria-label="抽背方向">
+            <button type="button" data-direction="zh-en" aria-pressed="true">中 → 英</button>
+            <button type="button" data-direction="en-zh" aria-pressed="false">英 → 中</button>
+            <button type="button" data-direction="mixed" aria-pressed="false">混合</button>
+          </div>
+          <button class="tool-button" id="shuffle-button" type="button" aria-pressed="false">随机</button>
+          <button class="tool-button" id="star-filter-button" type="button" aria-pressed="false"><span aria-hidden="true">★</span> 重点</button>
+        </div>
+      </div>
+
+      <div class="session-meta">
+        <span id="scope-label">全部 600 条</span>
+        <button class="link-button" id="undo-button" type="button" hidden>撤回上一步</button>
+      </div>
+
+      <article class="flashcard" id="flashcard" tabindex="0" aria-label="背诵卡片，点击查看答案">
+        <div class="card-head">
+          <div class="chips">
+            <span class="chip" id="category-chip">教育</span>
+            <span class="chip usage-chip" id="usage-chip">万能论证短句</span>
+          </div>
+          <button class="star-button" id="star-current-button" type="button" aria-label="标记为重点" aria-pressed="false">★</button>
+        </div>
+        <div class="prompt-zone">
+          <div class="prompt-label" id="prompt-label">中文 → 英文</div>
+          <div class="prompt-text" id="prompt-text" aria-live="polite"></div>
+          <p class="card-hint" id="card-hint">点按卡片或按空格查看答案</p>
+        </div>
+        <div class="answer-zone" id="answer-zone" hidden>
+          <div class="answer-label" id="answer-label">英文表达</div>
+          <div class="answer-text" id="answer-text"></div>
+          <button class="speak-button" id="speak-button" type="button" hidden>朗读英文</button>
+        </div>
+        <div class="card-footer">
+          <div class="progress-copy">
+            <span id="position-label">第 1 / 1 张</span>
+            <span class="status-pill" id="status-pill">未开始</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-label="筛选范围掌握进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+      </article>
+
+      <div class="empty-state" id="empty-state" hidden>
+        <strong>这个筛选范围暂时没有条目</strong>
+        可以关闭“重点”筛选，或换一个话题和用法。
+      </div>
+
+      <div class="actions" id="card-actions">
+        <button class="action-button primary" id="reveal-button" type="button">查看答案</button>
+        <div class="answer-actions" id="answer-actions" hidden>
+          <button class="action-button review" id="review-button" type="button">还不熟</button>
+          <button class="action-button master" id="master-button" type="button">已经掌握</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="list-panel" role="tabpanel" aria-labelledby="list-tab" hidden>
+      <div class="search-box">
+        <div class="search-icon" aria-hidden="true"></div>
+        <input class="search-input" id="search-input" type="search" autocomplete="off" placeholder="搜索中文或英文表达" aria-label="搜索观点">
+      </div>
+      <div class="list-meta">
+        <span id="list-count">共 600 条</span>
+        <span>点击条目进入抽背</span>
+      </div>
+      <div class="phrase-list" id="phrase-list"></div>
+      <button class="load-more" id="load-more-button" type="button" hidden>显示更多</button>
+      <div class="empty-state" id="list-empty-state" hidden>
+        <strong>没有找到相关表达</strong>
+        试试更短的关键词，或切换上方的话题与用法筛选。
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      <span>手机优先</span>
+      <span>离线可用</span>
+      <span>进度自动保存</span>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script id="points-data" type="application/json">[{"page":1,"category":"教育","section":"短句","side":"","chinese":"推广批判性思维课程可以提升学生分析能力","english":"Teaching critical thinking courses enhances analytical skills","id":"P001"},{"page":1,"category":"教育","section":"短句","side":"","chinese":"加强职业教育有助于学生适应职场需求","english":"Strengthening vocational education prepares students for job market demands","id":"P002"},{"page":1,"category":"教育","section":"短句","side":"","chinese":"提供多元化的课程能培养学生全面发展","english":"Offering diverse curricula fosters well-rounded development","id":"P003"},{"page":2,"category":"教育","section":"短句","side":"","chinese":"通过家庭与学校合作可以提高学生的学习成效","english":"Cooperation between family and school improves academic performance","id":"P004"},{"page":2,"category":"教育","section":"短句","side":"","chinese":"推动线上线下混合教学可以提高学习效果","english":"Hybrid learning models increase educational effectiveness","id":"P005"},{"page":2,"category":"教育","section":"短句","side":"","chinese":"强调社会责任课程可以提升学生公民意识","english":"Emphasizing social responsibility courses enhances civic awareness","id":"P006"},{"page":2,"category":"教育","section":"短句","side":"","chinese":"开设国际交流项目可以扩大学生的全球视野","english":"Offering international exchange programs broadens students' global perspectives","id":"P007"},{"page":2,"category":"教育","section":"短句","side":"","chinese":"采用分层教学能满足学生的不同学习需求","english":"Differentiated instruction meets diverse learning needs","id":"P008"},{"page":2,"category":"教育","section":"短句","side":"","chinese":"增加课外活动有助于提高学生的团队合作能力","english":"More extracurricular activities develop teamwork skills","id":"P009"},{"page":2,"category":"教育","section":"短句","side":"","chinese":"注重心理健康教育有助于改善学生的心理健康","english":"Focusing on mental health education improves student well-being","id":"P010"},{"page":2,"category":"科技","section":"短句","side":"","chinese":"推广人工智能技术可以提高工作效率","english":"Promoting AI technology enhances work efficiency","id":"P011"},{"page":2,"category":"科技","section":"短句","side":"","chinese":"加强网络安全措施可以保护个人隐私","english":"Strengthening cybersecurity protects individual privacy","id":"P012"},{"page":2,"category":"科技","section":"短句","side":"","chinese":"通过技术教育提高公众的技术素养","english":"Enhancing tech literacy through education empowers the public","id":"P013"},{"page":2,"category":"科技","section":"短句","side":"","chinese":"提供技术创新资金支持能推动经济增长","english":"Funding tech innovation drives economic growth","id":"P014"},{"page":2,"category":"科技","section":"短句","side":"","chinese":"支持清洁能源科技有助于减少碳排放","english":"Supporting clean energy technology reduces carbon emissions","id":"P015"},{"page":2,"category":"科技","section":"短句","side":"","chinese":"增强数据分析技术可以改善决策效果","english":"Improving data analytics enhances decision-making","id":"P016"},{"page":2,"category":"科技","section":"短句","side":"","chinese":"推动远程医疗技术可提高偏远地区医疗可及性","english":"Developing telemedicine improves healthcare access in remote areas","id":"P017"},{"page":2,"category":"科技","section":"短句","side":"","chinese":"推广智能家居技术可以提高生活质量","english":"Promoting smart home technology improves quality of life","id":"P018"},{"page":2,"category":"科技","section":"短句","side":"","chinese":"加强无人驾驶技术的监管可以保障交通安全","english":"Regulating autonomous vehicles ensures traffic safety","id":"P019"},{"page":2,"category":"科技","section":"短句","side":"","chinese":"推动电子政务有助于提升政府效率","english":"Promoting e-governance increases governmental efficiency","id":"P020"},{"page":3,"category":"政府","section":"短句","side":"","chinese":"提高税收透明度能增强公众信任","english":"Enhancing tax transparency increases public trust","id":"P021"},{"page":3,"category":"政府","section":"短句","side":"","chinese":"支持小微企业发展可以推动经济活力","english":"Supporting small businesses fosters economic vitality","id":"P022"},{"page":3,"category":"政府","section":"短句","side":"","chinese":"增加公共教育投资能提升国民素质","english":"Investing in public education improves national quality","id":"P023"},{"page":3,"category":"政府","section":"短句","side":"","chinese":"改善交通设施可以减少城市拥堵","english":"Improving transportation facilities reduces urban congestion","id":"P024"},{"page":3,"category":"政府","section":"短句","side":"","chinese":"加强贫困地区扶持政策可减少经济不平等","english":"Strengthening support for impoverished areas reduces economic inequality","id":"P025"},{"page":3,"category":"政府","section":"短句","side":"","chinese":"实行环保法规能保护自然资源","english":"Implementing environmental regulations protects natural resources","id":"P026"},{"page":3,"category":"政府","section":"短句","side":"","chinese":"推动公共卫生政策可以提高全民健康","english":"Promoting public health policies improves population health","id":"P027"},{"page":3,"category":"政府","section":"短句","side":"","chinese":"设立反腐机构有助于降低政府腐败","english":"Establishing anti-corruption bodies reduces governmental corruption","id":"P028"},{"page":3,"category":"政府","section":"短句","side":"","chinese":"支持高科技产业能提升国家竞争力","english":"Supporting high-tech industries enhances national competitiveness","id":"P029"},{"page":3,"category":"政府","section":"短句","side":"","chinese":"加强司法透明度可以确保法律公正","english":"Increasing judicial transparency ensures legal fairness","id":"P030"},{"page":3,"category":"媒体","section":"短句","side":"","chinese":"加强对虚假信息的监管可以保护公众利益","english":"Regulating misinformation protects public interests","id":"P031"},{"page":3,"category":"媒体","section":"短句","side":"","chinese":"推广新闻素养教育能提高公众辨识能力","english":"Promoting media literacy improves public discernment","id":"P032"},{"page":3,"category":"媒体","section":"短句","side":"","chinese":"提供多元化内容能减少文化偏见","english":"Offering diverse content reduces cultural biases","id":"P033"},{"page":3,"category":"媒体","section":"短句","side":"","chinese":"强化数据隐私保护可增加公众对媒体信任","english":"Enhancing data privacy protections increases public trust in media","id":"P034"},{"page":3,"category":"媒体","section":"短句","side":"","chinese":"通过社交平台传播紧急信息可以提升响应速度","english":"Using social media for emergency updates improves response speed","id":"P035"},{"page":3,"category":"媒体","section":"短句","side":"","chinese":"规范广告内容可以保护青少年免受不良影响","english":"Regulating advertising content protects youth from harmful influences","id":"P036"},{"page":4,"category":"媒体","section":"短句","side":"","chinese":"加强媒体独立性可以促进政府问责","english":"Media independence promotes government accountability","id":"P037"},{"page":4,"category":"媒体","section":"短句","side":"","chinese":"支持社区媒体可以增强地方文化特色","english":"Supporting community media preserves local cultural identity","id":"P038"},{"page":4,"category":"媒体","section":"短句","side":"","chinese":"扩大国际新闻报道有助于增进全球理解","english":"Expanding international news coverage fosters global understanding","id":"P039"},{"page":4,"category":"媒体","section":"短句","side":"","chinese":"推动媒体透明度有助于提高媒体公信力","english":"Enhancing media transparency builds media credibility","id":"P040"},{"page":4,"category":"国际","section":"短句","side":"","chinese":"加强国际教育合作能促进文化理解","english":"Strengthening educational cooperation promotes cultural understanding","id":"P041"},{"page":4,"category":"国际","section":"短句","side":"","chinese":"扩大国际援助有助于减少全球贫困","english":"Increasing international aid reduces global poverty","id":"P042"},{"page":4,"category":"国际","section":"短句","side":"","chinese":"促进贸易协定可以推动全球经济增长","english":"Promoting trade agreements boosts global economic growth","id":"P043"},{"page":4,"category":"国际","section":"短句","side":"","chinese":"通过国际环境协定可以控制气候变化","english":"Implementing international environmental agreements controls climate change","id":"P044"},{"page":4,"category":"国际","section":"短句","side":"","chinese":"推动跨国科研合作可以加速科技进步","english":"Fostering cross-border research accelerates technological advancement","id":"P045"},{"page":4,"category":"国际","section":"短句","side":"","chinese":"提供发展中国家技术支持有助于缩小差距","english":"Providing technical support to developing countries reduces inequalities","id":"P046"},{"page":4,"category":"国际","section":"短句","side":"","chinese":"国际文化交流项目能加强各国友谊","english":"International cultural exchange programs strengthen global friendships","id":"P047"},{"page":4,"category":"国际","section":"短句","side":"","chinese":"推广国际旅游可促进国家间的理解和交流","english":"Expanding international tourism enhances mutual understanding","id":"P048"},{"page":4,"category":"国际","section":"短句","side":"","chinese":"加强国际反恐合作可以提升全球安全","english":"Enhancing anti-terrorism cooperation improves global security","id":"P049"},{"page":4,"category":"国际","section":"短句","side":"","chinese":"提高国际组织透明度有助于全球治理","english":"Transparency in international organizations improves global governance","id":"P050"},{"page":4,"category":"社会","section":"短句","side":"","chinese":"发展社区服务项目可以增强社会凝聚力","english":"Developing community service projects strengthens social cohesion","id":"P051"},{"page":5,"category":"社会","section":"短句","side":"","chinese":"鼓励文化多样性可以促进社会包容","english":"Fostering cultural diversity promotes social inclusion","id":"P052"},{"page":5,"category":"社会","section":"短句","side":"","chinese":"提供心理健康支持有助于减少社会问题","english":"Offering mental health support reduces social issues","id":"P053"},{"page":5,"category":"社会","section":"短句","side":"","chinese":"推广青年志愿活动能培养公民责任感","english":"Encouraging youth volunteering develops civic responsibility","id":"P054"},{"page":5,"category":"社会","section":"短句","side":"","chinese":"增加社会保障可以降低贫困率","english":"Expanding social welfare reduces poverty rates","id":"P055"},{"page":5,"category":"社会","section":"短句","side":"","chinese":"鼓励慈善组织合作能提高资源分配效率","english":"Collaboration among charities improves resource allocation","id":"P056"},{"page":5,"category":"社会","section":"短句","side":"","chinese":"提高公共教育水平能减少社会不平等","english":"Enhancing public education reduces social inequality","id":"P057"},{"page":5,"category":"社会","section":"短句","side":"","chinese":"通过制定反歧视政策可以加强社会公平","english":"Implementing anti-discrimination policies promotes social equity","id":"P058"},{"page":5,"category":"社会","section":"短句","side":"","chinese":"支持老年人服务能提高社会整体福祉","english":"Supporting elderly services improves overall societal well-being","id":"P059"},{"page":5,"category":"社会","section":"短句","side":"","chinese":"开展社会参与活动能增强公民意识","english":"Promoting civic engagement activities strengthens public awareness","id":"P060"},{"page":5,"category":"犯罪","section":"短句","side":"","chinese":"实施教育计划减少再犯","english":"Implementing educational programs reduces recidivism","id":"P061"},{"page":5,"category":"犯罪","section":"短句","side":"","chinese":"增强社区警力可以提升治安效果","english":"Strengthening community policing improves security outcomes","id":"P062"},{"page":5,"category":"犯罪","section":"短句","side":"","chinese":"提供心理健康支持有助于犯罪矫正","english":"Providing mental health support aids in criminal rehabilitation","id":"P063"},{"page":5,"category":"犯罪","section":"短句","side":"","chinese":"加强社会福利措施有助于减少犯罪","english":"Improving social welfare measures can help reduce crime rates","id":"P064"},{"page":5,"category":"犯罪","section":"短句","side":"","chinese":"引导青少年树立正确的法律意识有助于预防犯罪","english":"Guiding juveniles towards a proper understanding of the law helps prevent crime","id":"P065"},{"page":5,"category":"犯罪","section":"短句","side":"","chinese":"加大对毒品的管控可有效减少毒品犯罪","english":"Tighter control on drugs can effectively reduce drug-related crimes","id":"P066"},{"page":5,"category":"犯罪","section":"短句","side":"","chinese":"强化就业培训能降低失业导致的犯罪风险","english":"Enhancing job training can lower crime risks associated with unemployment","id":"P067"},{"page":5,"category":"犯罪","section":"短句","side":"","chinese":"扩大社区参与有助于创建安全环境","english":"Increasing community involvement helps create a safer environment","id":"P068"},{"page":6,"category":"犯罪","section":"短句","side":"","chinese":"通过社区服务替代轻罪监禁能帮助减轻监狱负担","english":"Using community service as an alternative to prison for minor offenses helps reduce prison burden","id":"P069"},{"page":6,"category":"犯罪","section":"短句","side":"","chinese":"推动社会再融合计划有助于重建犯人的社会关系","english":"Promoting social reintegration programs helps rebuild offenders' social connections","id":"P070"},{"page":6,"category":"文化","section":"短句","side":"","chinese":"加大对本土文化的教育有助于增强文化认同","english":"Enhancing education on local culture strengthens cultural identity","id":"P071"},{"page":6,"category":"文化","section":"短句","side":"","chinese":"鼓励多语言学习能促进跨文化理解","english":"Encouraging multilingualism fosters cross-cultural understanding","id":"P072"},{"page":6,"category":"文化","section":"短句","side":"","chinese":"通过文化节和活动促进文化传播","english":"Cultural festivals and events promote cultural exchange","id":"P073"},{"page":6,"category":"文化","section":"短句","side":"","chinese":"鼓励传统手工艺品的创新能够保护传统","english":"Encouraging innovation in traditional crafts preserves heritage","id":"P074"},{"page":6,"category":"文化","section":"短句","side":"","chinese":"加强文化立法有助于保护文化多样性","english":"Strengthening cultural legislation helps protect diversity","id":"P075"},{"page":6,"category":"文化","section":"短句","side":"","chinese":"提供资金支持本地艺术家可以丰富文化生态","english":"Providing funding for local artists enriches cultural diversity","id":"P076"},{"page":6,"category":"文化","section":"短句","side":"","chinese":"通过博物馆和展览展示历史可加深公众文化理解","english":"Exhibits and museums deepen public understanding of history","id":"P077"},{"page":6,"category":"文化","section":"短句","side":"","chinese":"发展文化旅游可以平衡经济效益和文化保护","english":"Cultural tourism can balance economic benefits with preservation","id":"P078"},{"page":6,"category":"文化","section":"短句","side":"","chinese":"创建跨文化合作项目有助于国际间文化理解","english":"Cross-cultural projects foster international understanding","id":"P079"},{"page":6,"category":"文化","section":"短句","side":"","chinese":"推动文化教育改革可以减轻文化同质化的影响","english":"Cultural education reforms mitigate the impact of cultural homogenization","id":"P080"},{"page":6,"category":"旅游","section":"短句","side":"","chinese":"鼓励生态旅游可以减少环境破坏","english":"Encouraging eco-tourism reduces environmental damage","id":"P081"},{"page":6,"category":"旅游","section":"短句","side":"","chinese":"推动本地手工艺品销售可以促进文化保留","english":"Promoting local crafts supports cultural preservation","id":"P082"},{"page":6,"category":"旅游","section":"短句","side":"","chinese":"实施限量旅游政策能保护生态系统","english":"Implementing tourist quotas protects ecosystems","id":"P083"},{"page":7,"category":"旅游","section":"短句","side":"","chinese":"加强文化教育有助于减少文化冲突","english":"Strengthening cultural education reduces cultural conflicts","id":"P084"},{"page":7,"category":"旅游","section":"短句","side":"","chinese":"通过提高入场费可以筹集遗产保护资金","english":"Raising entry fees generates funds for heritage preservation","id":"P085"},{"page":7,"category":"旅游","section":"短句","side":"","chinese":"鼓励游客参与环保活动能增加环保意识","english":"Encouraging tourists to join conservation activities raises awareness","id":"P086"},{"page":7,"category":"旅游","section":"短句","side":"","chinese":"鼓励本地人参与旅游业管理可以提升生活质量","english":"Involving locals in tourism management improves quality of life","id":"P087"},{"page":7,"category":"旅游","section":"短句","side":"","chinese":"提高旅游税可以减少对环境的负面影响","english":"Increasing tourism tax mitigates environmental impact","id":"P088"},{"page":7,"category":"旅游","section":"短句","side":"","chinese":"通过开发农村旅游可以减少城市过度拥挤","english":"Developing rural tourism reduces urban congestion","id":"P089"},{"page":7,"category":"旅游","section":"短句","side":"","chinese":"设立“绿色酒店”标准可以鼓励可持续发展","english":"Establishing \"green hotel\" standards promotes sustainability","id":"P090"},{"page":7,"category":"环境","section":"短句","side":"","chinese":"通过植树造林可以减缓气候变化","english":"Afforestation can mitigate climate change","id":"P091"},{"page":7,"category":"环境","section":"短句","side":"","chinese":"加强废物管理可减少污染和资源浪费","english":"Improved waste management reduces pollution and waste","id":"P092"},{"page":7,"category":"环境","section":"短句","side":"","chinese":"鼓励使用公共交通可减少碳排放","english":"Promoting public transportation reduces carbon emissions","id":"P093"},{"page":7,"category":"环境","section":"短句","side":"","chinese":"提高环境税可增加企业环保动力","english":"Raising environmental taxes encourages corporate responsibility","id":"P094"},{"page":7,"category":"环境","section":"短句","side":"","chinese":"开发绿色能源项目能降低对化石燃料的依赖","english":"Developing green energy projects reduces reliance on fossil fuels","id":"P095"},{"page":7,"category":"环境","section":"短句","side":"","chinese":"制定严格的排放标准可以控制工业污染","english":"Implementing strict emission standards controls industrial pollution","id":"P096"},{"page":7,"category":"环境","section":"短句","side":"","chinese":"教育和宣传能提高公众的环保参与意识","english":"Education and awareness campaigns increase public participation","id":"P097"},{"page":7,"category":"环境","section":"短句","side":"","chinese":"建立循环经济模式可以实现资源可持续利用","english":"Establishing a circular economy ensures sustainable resource use","id":"P098"},{"page":7,"category":"环境","section":"短句","side":"","chinese":"提供绿色能源补贴可以加快清洁能源推广","english":"Subsidizing green energy accelerates clean energy adoption","id":"P099"},{"page":8,"category":"环境","section":"短句","side":"","chinese":"发展生态旅游可以平衡经济和环保需求","english":"Developing eco-tourism balances economic and environmental needs","id":"P100"},{"page":8,"category":"健康","section":"短句","side":"","chinese":"推广健身计划有助于减少慢性病发病率","english":"Promoting fitness programs reduces chronic disease rates","id":"P101"},{"page":8,"category":"健康","section":"短句","side":"","chinese":"增加心理健康服务可减少社会问题","english":"Increasing mental health services reduces social issues","id":"P102"},{"page":8,"category":"健康","section":"短句","side":"","chinese":"提高健康教育可以增强预防意识","english":"Improving health education raises preventive awareness","id":"P103"},{"page":8,"category":"健康","section":"短句","side":"","chinese":"控制垃圾食品广告可减少肥胖率","english":"Regulating junk food advertising reduces obesity","id":"P104"},{"page":8,"category":"健康","section":"短句","side":"","chinese":"鼓励健康饮食习惯可增强免疫力","english":"Encouraging healthy eating habits boosts immunity","id":"P105"},{"page":8,"category":"健康","section":"短句","side":"","chinese":"提供免费健康检查可提前发现疾病","english":"Free health screenings help in early disease detection","id":"P106"},{"page":8,"category":"健康","section":"短句","side":"","chinese":"推动工作场所健康计划能提高工作效率","english":"Implementing workplace wellness programs boosts productivity","id":"P107"},{"page":8,"category":"健康","section":"短句","side":"","chinese":"制定健康保险补贴政策可降低医疗负担","english":"Subsidizing health insurance reduces healthcare costs","id":"P108"},{"page":8,"category":"健康","section":"短句","side":"","chinese":"鼓励社区锻炼场所建设可提高公众参与度","english":"Building community fitness centers increases public participation","id":"P109"},{"page":8,"category":"健康","section":"短句","side":"","chinese":"加强疫苗接种计划可以有效预防传染病","english":"Strengthening vaccination programs effectively prevents infectious diseases","id":"P110"},{"page":8,"category":"工作","section":"短句","side":"","chinese":"推广远程办公可以提高员工的工作满意度","english":"Promoting remote work increases job satisfaction","id":"P111"},{"page":8,"category":"工作","section":"短句","side":"","chinese":"提供职业培训计划能提升员工技能","english":"Providing career training enhances employee skills","id":"P112"},{"page":8,"category":"工作","section":"短句","side":"","chinese":"采用灵活工时政策有助于减少员工压力","english":"Flexible working hours reduce employee stress","id":"P113"},{"page":8,"category":"工作","section":"短句","side":"","chinese":"加强心理健康支持可以预防职业倦怠","english":"Strengthening mental health support prevents burnout","id":"P114"},{"page":8,"category":"工作","section":"短句","side":"","chinese":"设立休闲区可提升工作环境的舒适度","english":"Creating relaxation areas improves workplace comfort","id":"P115"},{"page":8,"category":"工作","section":"短句","side":"","chinese":"提高员工自主性有助于激发创新","english":"Increasing employee autonomy fosters innovation","id":"P116"},{"page":8,"category":"工作","section":"短句","side":"","chinese":"提供员工福利可以增强企业归属感","english":"Offering employee benefits strengthens corporate loyalty","id":"P117"},{"page":9,"category":"工作","section":"短句","side":"","chinese":"实行公平的晋升机制提升员工动力","english":"Implementing fair promotion practices boosts motivation","id":"P118"},{"page":9,"category":"工作","section":"短句","side":"","chinese":"鼓励团队合作项目可以加强团队精神","english":"Encouraging team projects strengthens team spirit","id":"P119"},{"page":9,"category":"工作","section":"短句","side":"","chinese":"开展技能培训可以提升职业安全感","english":"Skill development programs increase job security","id":"P120"},{"page":9,"category":"教育","section":"观点","side":"","chinese":"提高教育公平性","english":"Enhance educational fairness","id":"P121"},{"page":9,"category":"教育","section":"观点","side":"","chinese":"推动社会进步","english":"Drive social progress","id":"P122"},{"page":9,"category":"教育","section":"观点","side":"","chinese":"培养独立思考能力","english":"Cultivate independent thinking skills","id":"P123"},{"page":9,"category":"教育","section":"观点","side":"","chinese":"促进个人职业发展","english":"Promote individual career development","id":"P124"},{"page":9,"category":"教育","section":"观点","side":"","chinese":"加强公民意识","english":"Strengthen civic awareness","id":"P125"},{"page":9,"category":"教育","section":"观点","side":"","chinese":"赋予经济能力","english":"Empower economic capability","id":"P126"},{"page":9,"category":"教育","section":"观点","side":"","chinese":"增强全球竞争力","english":"Boost global competitiveness","id":"P127"},{"page":9,"category":"教育","section":"观点","side":"","chinese":"培养终身学习的习惯","english":"Cultivate lifelong learning habits","id":"P128"},{"page":9,"category":"教育","section":"观点","side":"","chinese":"提升社会责任感","english":"Enhance social responsibility","id":"P129"},{"page":9,"category":"教育","section":"观点","side":"","chinese":"鼓励多元化思维","english":"Encourage diverse thinking","id":"P130"},{"page":9,"category":"教育","section":"结果","side":"利","chinese":"增强社会稳定性","english":"Enhance social stability","id":"P131"},{"page":9,"category":"教育","section":"结果","side":"利","chinese":"提升个人收入潜力","english":"Increase individual income potential","id":"P132"},{"page":9,"category":"教育","section":"结果","side":"利","chinese":"推动文化传播与融合","english":"Promote cultural dissemination and integration","id":"P133"},{"page":9,"category":"教育","section":"结果","side":"利","chinese":"支持科技进步","english":"Support technological advancement","id":"P134"},{"page":10,"category":"教育","section":"结果","side":"利","chinese":"提高公民的社会责任感","english":"Enhance civic responsibility","id":"P135"},{"page":10,"category":"教育","section":"结果","side":"利","chinese":"促进创新和创造力","english":"Foster innovation and creativity","id":"P136"},{"page":10,"category":"教育","section":"结果","side":"利","chinese":"缓解就业压力","english":"Alleviate employment pressure","id":"P137"},{"page":10,"category":"教育","section":"结果","side":"利","chinese":"提升国家生产力","english":"Increase national productivity","id":"P138"},{"page":10,"category":"教育","section":"结果","side":"利","chinese":"缓解贫困问题","english":"Alleviate poverty issues","id":"P139"},{"page":10,"category":"教育","section":"结果","side":"利","chinese":"减少犯罪率","english":"Reduce crime rates","id":"P140"},{"page":10,"category":"教育","section":"结果","side":"弊","chinese":"导致教育资源分配不公","english":"Lead to unfair distribution of educational resources","id":"P141"},{"page":10,"category":"教育","section":"结果","side":"弊","chinese":"加剧学生心理压力","english":"Exacerbate psychological stress among students","id":"P142"},{"page":10,"category":"教育","section":"结果","side":"弊","chinese":"忽视实践技能培养","english":"Neglect the cultivation of practical skills","id":"P143"},{"page":10,"category":"教育","section":"结果","side":"弊","chinese":"造成教育体系僵化","english":"Cause rigidity in the education system","id":"P144"},{"page":10,"category":"教育","section":"结果","side":"弊","chinese":"加剧社会阶层分化","english":"Intensify social stratification","id":"P145"},{"page":10,"category":"教育","section":"结果","side":"弊","chinese":"增加家庭经济负担","english":"Increase financial burden on families","id":"P146"},{"page":10,"category":"教育","section":"结果","side":"弊","chinese":"扼杀创造性思维","english":"Stifle creative thinking","id":"P147"},{"page":10,"category":"教育","section":"结果","side":"弊","chinese":"导致就业市场饱和","english":"Cause saturation in the job market","id":"P148"},{"page":10,"category":"教育","section":"结果","side":"弊","chinese":"引发过度竞争","english":"Trigger excessive competition","id":"P149"},{"page":10,"category":"教育","section":"结果","side":"弊","chinese":"影响学生身心健康","english":"Impact students’ physical and mental health","id":"P150"},{"page":10,"category":"教育","section":"原因","side":"","chinese":"教育资源分配不均","english":"Uneven distribution of educational resources","id":"P151"},{"page":10,"category":"教育","section":"原因","side":"","chinese":"过度依赖标准化测试","english":"Overreliance on standardized testing","id":"P152"},{"page":10,"category":"教育","section":"原因","side":"","chinese":"家庭背景对教育的影响","english":"Impact of family background on education","id":"P153"},{"page":10,"category":"教育","section":"原因","side":"","chinese":"科技发展改变学习方式","english":"Technological advancements changing learning methods","id":"P154"},{"page":10,"category":"教育","section":"原因","side":"","chinese":"经济压力影响教育选择","english":"Economic pressure influencing educational choices","id":"P155"},{"page":10,"category":"教育","section":"原因","side":"","chinese":"全球化带来的文化冲击","english":"Cultural impact brought by globalization","id":"P156"},{"page":10,"category":"教育","section":"原因","side":"","chinese":"教育政策不均衡","english":"Imbalance in educational policies","id":"P157"},{"page":10,"category":"教育","section":"原因","side":"","chinese":"城乡教育差距","english":"Urban-rural education gap","id":"P158"},{"page":10,"category":"教育","section":"原因","side":"","chinese":"文化传统的影响","english":"Influence of cultural traditions","id":"P159"},{"page":10,"category":"教育","section":"原因","side":"","chinese":"政府投资不足","english":"Insufficient government investment","id":"P160"},{"page":11,"category":"科技","section":"观点","side":"","chinese":"推动社会进步","english":"Drive social progress","id":"P161"},{"page":11,"category":"科技","section":"观点","side":"","chinese":"提升生活质量","english":"Improve quality of life","id":"P162"},{"page":11,"category":"科技","section":"观点","side":"","chinese":"提高工作效率","english":"Enhance work efficiency","id":"P163"},{"page":11,"category":"科技","section":"观点","side":"","chinese":"加速信息传播","english":"Accelerate information dissemination","id":"P164"},{"page":11,"category":"科技","section":"观点","side":"","chinese":"促进全球化","english":"Facilitate globalization","id":"P165"},{"page":11,"category":"科技","section":"观点","side":"","chinese":"提高医疗水平","english":"Enhance healthcare quality","id":"P166"},{"page":11,"category":"科技","section":"观点","side":"","chinese":"增强安全保障","english":"Strengthen security measures","id":"P167"},{"page":11,"category":"科技","section":"观点","side":"","chinese":"推动经济发展","english":"Boost economic growth","id":"P168"},{"page":11,"category":"科技","section":"观点","side":"","chinese":"促进教育公平","english":"Promote educational equality","id":"P169"},{"page":11,"category":"科技","section":"观点","side":"","chinese":"改变人际交流方式","english":"Change interpersonal communication methods","id":"P170"},{"page":11,"category":"科技","section":"结果","side":"利","chinese":"提高生产力","english":"Increase productivity","id":"P171"},{"page":11,"category":"科技","section":"结果","side":"利","chinese":"优化资源分配","english":"Optimize resource allocation","id":"P172"},{"page":11,"category":"科技","section":"结果","side":"利","chinese":"改善沟通效率","english":"Improve communication efficiency","id":"P173"},{"page":11,"category":"科技","section":"结果","side":"利","chinese":"提高数据准确性","english":"Increase data accuracy","id":"P174"},{"page":11,"category":"科技","section":"结果","side":"利","chinese":"增强创新能力","english":"Boost innovation capabilities","id":"P175"},{"page":11,"category":"科技","section":"结果","side":"利","chinese":"支持远程工作和学习","english":"Support remote work and learning","id":"P176"},{"page":11,"category":"科技","section":"结果","side":"利","chinese":"提升国家竞争力","english":"Enhance national competitiveness","id":"P177"},{"page":11,"category":"科技","section":"结果","side":"利","chinese":"提高公共安全","english":"Improve public safety","id":"P178"},{"page":11,"category":"科技","section":"结果","side":"利","chinese":"改进医疗技术","english":"Advance medical technology","id":"P179"},{"page":11,"category":"科技","section":"结果","side":"利","chinese":"促进科学研究","english":"Promote scientific research","id":"P180"},{"page":11,"category":"科技","section":"结果","side":"弊","chinese":"导致隐私泄露","english":"Lead to privacy leaks","id":"P181"},{"page":11,"category":"科技","section":"结果","side":"弊","chinese":"加剧贫富差距","english":"Widen the wealth gap","id":"P182"},{"page":11,"category":"科技","section":"结果","side":"弊","chinese":"造成失业问题","english":"Cause unemployment issues","id":"P183"},{"page":12,"category":"科技","section":"结果","side":"弊","chinese":"增加心理压力","english":"Increase psychological stress","id":"P184"},{"page":12,"category":"科技","section":"结果","side":"弊","chinese":"依赖性过高","english":"Lead to excessive dependency","id":"P185"},{"page":12,"category":"科技","section":"结果","side":"弊","chinese":"扰乱传统行业","english":"Disrupt traditional industries","id":"P186"},{"page":12,"category":"科技","section":"结果","side":"弊","chinese":"催生网络犯罪","english":"Encourage cybercrime","id":"P187"},{"page":12,"category":"科技","section":"结果","side":"弊","chinese":"导致信息过载","english":"Cause information overload","id":"P188"},{"page":12,"category":"科技","section":"结果","side":"弊","chinese":"损害人际关系","english":"Harm interpersonal relationships","id":"P189"},{"page":12,"category":"科技","section":"结果","side":"弊","chinese":"对环境造成负担","english":"Impose environmental burdens","id":"P190"},{"page":12,"category":"科技","section":"原因","side":"","chinese":"技术进步驱动需求增长","english":"Technological advancements drive demand growth","id":"P191"},{"page":12,"category":"科技","section":"原因","side":"","chinese":"经济全球化的需求","english":"Demand of economic globalization","id":"P192"},{"page":12,"category":"科技","section":"原因","side":"","chinese":"信息化社会的必然结果","english":"Inevitable result of an information society","id":"P193"},{"page":12,"category":"科技","section":"原因","side":"","chinese":"人工智能与自动化的发展","english":"Development of AI and automation","id":"P194"},{"page":12,"category":"科技","section":"原因","side":"","chinese":"企业对竞争力的追求","english":"Pursuit of competitiveness by companies","id":"P195"},{"page":12,"category":"科技","section":"原因","side":"","chinese":"社会对高效生活的需求","english":"Society's demand for an efficient lifestyle","id":"P196"},{"page":12,"category":"科技","section":"原因","side":"","chinese":"教育和科研投资增加","english":"Increased investment in education and research","id":"P197"},{"page":12,"category":"科技","section":"原因","side":"","chinese":"信息获取便捷","english":"Ease of access to information","id":"P198"},{"page":12,"category":"科技","section":"原因","side":"","chinese":"网络普及和设备成本降低","english":"Internet penetration and reduced device costs","id":"P199"},{"page":12,"category":"科技","section":"原因","side":"","chinese":"科技政策支持","english":"Support from technology policies","id":"P200"},{"page":12,"category":"社会","section":"观点","side":"","chinese":"促进社会公平","english":"Promote social fairness","id":"P201"},{"page":12,"category":"社会","section":"观点","side":"","chinese":"提高公共服务质量","english":"Improve the quality of public services","id":"P202"},{"page":12,"category":"社会","section":"观点","side":"","chinese":"增强社会凝聚力","english":"Strengthen social cohesion","id":"P203"},{"page":12,"category":"社会","section":"观点","side":"","chinese":"保护弱势群体","english":"Protect vulnerable groups","id":"P204"},{"page":12,"category":"社会","section":"观点","side":"","chinese":"推动文化多样性","english":"Promote cultural diversity","id":"P205"},{"page":12,"category":"社会","section":"观点","side":"","chinese":"加强社区意识","english":"Enhance community awareness","id":"P206"},{"page":13,"category":"社会","section":"观点","side":"","chinese":"提高公众参与度","english":"Increase public participation","id":"P207"},{"page":13,"category":"社会","section":"观点","side":"","chinese":"促进社会包容","english":"Encourage social inclusion","id":"P208"},{"page":13,"category":"社会","section":"观点","side":"","chinese":"推动社会创新","english":"Foster social innovation","id":"P209"},{"page":13,"category":"社会","section":"观点","side":"","chinese":"提升社会流动性","english":"Increase social mobility","id":"P210"},{"page":13,"category":"社会","section":"结果","side":"利","chinese":"增进文化交流","english":"Enhance cultural exchange","id":"P211"},{"page":13,"category":"社会","section":"结果","side":"利","chinese":"促进资源共享","english":"Promote resource sharing","id":"P212"},{"page":13,"category":"社会","section":"结果","side":"利","chinese":"提高公共安全","english":"Improve public safety","id":"P213"},{"page":13,"category":"社会","section":"结果","side":"利","chinese":"增强社会福利","english":"Strengthen social welfare","id":"P214"},{"page":13,"category":"社会","section":"结果","side":"利","chinese":"推动经济发展","english":"Boost economic development","id":"P215"},{"page":13,"category":"社会","section":"结果","side":"利","chinese":"改善生活质量","english":"Improve quality of life","id":"P216"},{"page":13,"category":"社会","section":"结果","side":"利","chinese":"减少社会不平等","english":"Reduce social inequality","id":"P217"},{"page":13,"category":"社会","section":"结果","side":"利","chinese":"提高就业机会","english":"Increase employment opportunities","id":"P218"},{"page":13,"category":"社会","section":"结果","side":"利","chinese":"增强集体责任感","english":"Enhance collective responsibility","id":"P219"},{"page":13,"category":"社会","section":"结果","side":"利","chinese":"支持地方发展","english":"Support local development","id":"P220"},{"page":13,"category":"社会","section":"结果","side":"弊","chinese":"加剧资源竞争","english":"Intensify resource competition","id":"P221"},{"page":13,"category":"社会","section":"结果","side":"弊","chinese":"导致社会阶层固化","english":"Cause social stratification","id":"P222"},{"page":13,"category":"社会","section":"结果","side":"弊","chinese":"增加公共开支负担","english":"Increase the burden of public spending","id":"P223"},{"page":13,"category":"社会","section":"结果","side":"弊","chinese":"削弱个人隐私","english":"Erode personal privacy","id":"P224"},{"page":13,"category":"社会","section":"结果","side":"弊","chinese":"产生文化冲突","english":"Cause cultural conflicts","id":"P225"},{"page":13,"category":"社会","section":"结果","side":"弊","chinese":"导致社会隔离","english":"Lead to social isolation","id":"P226"},{"page":13,"category":"社会","section":"结果","side":"弊","chinese":"产生依赖性","english":"Create dependency","id":"P227"},{"page":13,"category":"社会","section":"结果","side":"弊","chinese":"影响个人发展空间","english":"Limit personal development opportunities","id":"P228"},{"page":13,"category":"社会","section":"结果","side":"弊","chinese":"增加政府压力","english":"Increase pressure on the government","id":"P229"},{"page":13,"category":"社会","section":"结果","side":"弊","chinese":"造成资源浪费","english":"Lead to resource wastage","id":"P230"},{"page":14,"category":"社会","section":"原因","side":"","chinese":"贫富差距扩大","english":"Widening wealth gap","id":"P231"},{"page":14,"category":"社会","section":"原因","side":"","chinese":"人口老龄化","english":"Population aging","id":"P232"},{"page":14,"category":"社会","section":"原因","side":"","chinese":"城市化进程加快","english":"Acceleration of urbanization","id":"P233"},{"page":14,"category":"社会","section":"原因","side":"","chinese":"文化全球化的影响","english":"Impact of cultural globalization","id":"P234"},{"page":14,"category":"社会","section":"原因","side":"","chinese":"教育资源不均衡","english":"Uneven distribution of educational resources","id":"P235"},{"page":14,"category":"社会","section":"原因","side":"","chinese":"技术发展改变生活方式","english":"Technological advancements changing lifestyles","id":"P236"},{"page":14,"category":"社会","section":"原因","side":"","chinese":"政府政策的变化","english":"Changes in government policies","id":"P237"},{"page":14,"category":"社会","section":"原因","side":"","chinese":"公众意识增强","english":"Increased public awareness","id":"P238"},{"page":14,"category":"社会","section":"原因","side":"","chinese":"全球化对本土文化的影响","english":"Impact of globalization on local cultures","id":"P239"},{"page":14,"category":"社会","section":"原因","side":"","chinese":"经济转型带来的挑战","english":"Challenges brought by economic transformation","id":"P240"},{"page":14,"category":"政府","section":"观点","side":"","chinese":"促进经济稳定","english":"Promote economic stability","id":"P241"},{"page":14,"category":"政府","section":"观点","side":"","chinese":"提高公共服务质量","english":"Improve quality of public services","id":"P242"},{"page":14,"category":"政府","section":"观点","side":"","chinese":"加强社会福利","english":"Enhance social welfare","id":"P243"},{"page":14,"category":"政府","section":"观点","side":"","chinese":"维护社会秩序","english":"Maintain social order","id":"P244"},{"page":14,"category":"政府","section":"观点","side":"","chinese":"提升国家安全","english":"Strengthen national security","id":"P245"},{"page":14,"category":"政府","section":"观点","side":"","chinese":"支持创新与科技发展","english":"Support innovation and technological advancement","id":"P246"},{"page":14,"category":"政府","section":"观点","side":"","chinese":"保护环境资源","english":"Protect environmental resources","id":"P247"},{"page":14,"category":"政府","section":"观点","side":"","chinese":"促进教育公平","english":"Promote educational equity","id":"P248"},{"page":14,"category":"政府","section":"观点","side":"","chinese":"确保资源合理分配","english":"Ensure equitable resource distribution","id":"P249"},{"page":14,"category":"政府","section":"观点","side":"","chinese":"增进公共健康","english":"Improve public health","id":"P250"},{"page":14,"category":"政府","section":"结果","side":"利","chinese":"提供基础设施建设","english":"Support infrastructure development","id":"P251"},{"page":14,"category":"政府","section":"结果","side":"利","chinese":"增强社会保障","english":"Strengthen social security","id":"P252"},{"page":15,"category":"政府","section":"结果","side":"利","chinese":"减少贫富差距","english":"Reduce income inequality","id":"P253"},{"page":15,"category":"政府","section":"结果","side":"利","chinese":"促进社会公平","english":"Promote social fairness","id":"P254"},{"page":15,"category":"政府","section":"结果","side":"利","chinese":"推动环境保护","english":"Promote environmental conservation","id":"P255"},{"page":15,"category":"政府","section":"结果","side":"利","chinese":"支持文化保护","english":"Support cultural preservation","id":"P256"},{"page":15,"category":"政府","section":"结果","side":"利","chinese":"提高公共安全","english":"Improve public safety","id":"P257"},{"page":15,"category":"政府","section":"结果","side":"利","chinese":"保障弱势群体利益","english":"Protect the interests of vulnerable groups","id":"P258"},{"page":15,"category":"政府","section":"结果","side":"利","chinese":"增强社区凝聚力","english":"Strengthen community cohesion","id":"P259"},{"page":15,"category":"政府","section":"结果","side":"利","chinese":"推动经济增长","english":"Foster economic growth","id":"P260"},{"page":15,"category":"政府","section":"结果","side":"弊","chinese":"增加纳税人负担","english":"Increase taxpayers’ burden","id":"P261"},{"page":15,"category":"政府","section":"结果","side":"弊","chinese":"导致政府过度干预","english":"Lead to government overreach","id":"P262"},{"page":15,"category":"政府","section":"结果","side":"弊","chinese":"引发官僚主义问题","english":"Cause bureaucratic inefficiencies","id":"P263"},{"page":15,"category":"政府","section":"结果","side":"弊","chinese":"削弱市场竞争力","english":"Weaken market competitiveness","id":"P264"},{"page":15,"category":"政府","section":"结果","side":"弊","chinese":"造成资源浪费","english":"Lead to resource wastage","id":"P265"},{"page":15,"category":"政府","section":"结果","side":"弊","chinese":"加重公共债务","english":"Increase public debt","id":"P266"},{"page":15,"category":"政府","section":"结果","side":"弊","chinese":"限制个人自由","english":"Limit individual freedoms","id":"P267"},{"page":15,"category":"政府","section":"结果","side":"弊","chinese":"增加行政成本","english":"Raise administrative costs","id":"P268"},{"page":15,"category":"政府","section":"结果","side":"弊","chinese":"可能导致腐败风险","english":"Pose risks of corruption","id":"P269"},{"page":15,"category":"政府","section":"结果","side":"弊","chinese":"产生效率低下的问题","english":"Result in inefficiency issues","id":"P270"},{"page":15,"category":"政府","section":"原因","side":"","chinese":"经济全球化的影响","english":"Impact of economic globalization","id":"P271"},{"page":15,"category":"政府","section":"原因","side":"","chinese":"人口老龄化带来的挑战","english":"Challenges of an aging population","id":"P272"},{"page":15,"category":"政府","section":"原因","side":"","chinese":"技术进步对社会的改变","english":"Changes brought by technological advancement","id":"P273"},{"page":15,"category":"政府","section":"原因","side":"","chinese":"贫富差距扩大","english":"Widening wealth gap","id":"P274"},{"page":15,"category":"政府","section":"原因","side":"","chinese":"城市化进程的加快","english":"Acceleration of urbanization","id":"P275"},{"page":15,"category":"政府","section":"原因","side":"","chinese":"社会安全需求增加","english":"Increased demand for social security","id":"P276"},{"page":15,"category":"政府","section":"原因","side":"","chinese":"环境问题的加剧","english":"Worsening environmental issues","id":"P277"},{"page":15,"category":"政府","section":"原因","side":"","chinese":"公共卫生危机的出现","english":"Emergence of public health crises","id":"P278"},{"page":15,"category":"政府","section":"原因","side":"","chinese":"政策制定不合理","english":"Unreasonable policy-making","id":"P279"},{"page":16,"category":"政府","section":"原因","side":"","chinese":"公众参与意识增强","english":"Increased public awareness and participation","id":"P280"},{"page":16,"category":"媒体","section":"观点","side":"","chinese":"提高公众知情权","english":"Enhance public access to information","id":"P281"},{"page":16,"category":"媒体","section":"观点","side":"","chinese":"推动文化传播与融合","english":"Promote cultural exchange and integration","id":"P282"},{"page":16,"category":"媒体","section":"观点","side":"","chinese":"监督政府和企业行为","english":"Monitor government and corporate actions","id":"P283"},{"page":16,"category":"媒体","section":"观点","side":"","chinese":"提高公众参与度","english":"Increase public engagement","id":"P284"},{"page":16,"category":"媒体","section":"观点","side":"","chinese":"促进自由表达","english":"Encourage freedom of expression","id":"P285"},{"page":16,"category":"媒体","section":"观点","side":"","chinese":"扩大教育资源","english":"Access to educational resources","id":"P286"},{"page":16,"category":"媒体","section":"观点","side":"","chinese":"引导社会舆论","english":"Shape public opinion","id":"P287"},{"page":16,"category":"媒体","section":"观点","side":"","chinese":"提升娱乐生活质量","english":"Enhance quality of entertainment","id":"P288"},{"page":16,"category":"媒体","section":"观点","side":"","chinese":"增强社会透明度","english":"Promote social transparency","id":"P289"},{"page":16,"category":"媒体","section":"观点","side":"","chinese":"推动创新和创造力","english":"Foster innovation and creativity","id":"P290"},{"page":16,"category":"媒体","section":"结果","side":"利","chinese":"提高信息获取效率","english":"Improve efficiency in accessing information","id":"P291"},{"page":16,"category":"媒体","section":"结果","side":"利","chinese":"增进文化交流","english":"Enhance cultural understanding","id":"P292"},{"page":16,"category":"媒体","section":"结果","side":"利","chinese":"提供多元化娱乐选择","english":"Offer diverse entertainment options","id":"P293"},{"page":16,"category":"媒体","section":"结果","side":"利","chinese":"支持社会监督功能","english":"Support social oversight","id":"P294"},{"page":16,"category":"媒体","section":"结果","side":"利","chinese":"提高新闻传播速度","english":"Increase the speed of news dissemination","id":"P295"},{"page":16,"category":"媒体","section":"结果","side":"利","chinese":"扩大受众群体","english":"Reach a wider audience","id":"P296"},{"page":16,"category":"媒体","section":"结果","side":"利","chinese":"提升公共知识水平","english":"Enhance public knowledge","id":"P297"},{"page":16,"category":"媒体","section":"结果","side":"利","chinese":"推动社交互动","english":"Promote social interaction","id":"P298"},{"page":16,"category":"媒体","section":"结果","side":"利","chinese":"提供学习资源","english":"Access to learning resources","id":"P299"},{"page":16,"category":"媒体","section":"结果","side":"利","chinese":"提高品牌推广效率","english":"Boost brand promotion efficiency","id":"P300"},{"page":16,"category":"媒体","section":"结果","side":"弊","chinese":"可能传播虚假信息","english":"Risk of spreading misinformation","id":"P301"},{"page":17,"category":"媒体","section":"结果","side":"弊","chinese":"造成隐私泄露","english":"Lead to privacy invasion","id":"P302"},{"page":17,"category":"媒体","section":"结果","side":"弊","chinese":"引发社交媒体成瘾","english":"Cause social media addiction","id":"P303"},{"page":17,"category":"媒体","section":"结果","side":"弊","chinese":"导致信息过载","english":"Lead to information overload","id":"P304"},{"page":17,"category":"媒体","section":"结果","side":"弊","chinese":"形成偏见和刻板印象","english":"Foster bias and stereotypes","id":"P305"},{"page":17,"category":"媒体","section":"结果","side":"弊","chinese":"影响心理健康","english":"Affect mental health","id":"P306"},{"page":17,"category":"媒体","section":"结果","side":"弊","chinese":"削弱真实社交能力","english":"Weaken real-life social skills","id":"P307"},{"page":17,"category":"媒体","section":"结果","side":"弊","chinese":"增加社会分化","english":"Increase social division","id":"P308"},{"page":17,"category":"媒体","section":"结果","side":"弊","chinese":"造成网络欺凌","english":"Lead to cyberbullying","id":"P309"},{"page":17,"category":"媒体","section":"结果","side":"弊","chinese":"扰乱公共舆论","english":"Manipulate public opinion","id":"P310"},{"page":17,"category":"媒体","section":"原因","side":"","chinese":"信息技术的发展","english":"Rapid development of information technology","id":"P311"},{"page":17,"category":"媒体","section":"原因","side":"","chinese":"互联网的普及","english":"Widespread internet access","id":"P312"},{"page":17,"category":"媒体","section":"原因","side":"","chinese":"社会对即时信息的需求","english":"Demand for real-time information","id":"P313"},{"page":17,"category":"媒体","section":"原因","side":"","chinese":"广告收入的驱动","english":"Influence of advertising revenue","id":"P314"},{"page":17,"category":"媒体","section":"原因","side":"","chinese":"公众对社交互动的需求","english":"Demand for social interaction","id":"P315"},{"page":17,"category":"媒体","section":"原因","side":"","chinese":"新闻自由度的提升","english":"Increase in press freedom","id":"P316"},{"page":17,"category":"媒体","section":"原因","side":"","chinese":"娱乐需求的多样化","english":"Diversification of entertainment needs","id":"P317"},{"page":17,"category":"媒体","section":"原因","side":"","chinese":"人们对教育资源的渴望","english":"Desire for educational resources","id":"P318"},{"page":17,"category":"媒体","section":"原因","side":"","chinese":"信息公开政策的实施","english":"Implementation of information transparency policies","id":"P319"},{"page":17,"category":"媒体","section":"原因","side":"","chinese":"自媒体平台的兴起","english":"Rise of self-media platforms","id":"P320"},{"page":17,"category":"国际","section":"观点","side":"","chinese":"促进国际合作","english":"Promote international cooperation","id":"P321"},{"page":17,"category":"国际","section":"观点","side":"","chinese":"推动全球经济增长","english":"Drive global economic growth","id":"P322"},{"page":17,"category":"国际","section":"观点","side":"","chinese":"促进文化交流","english":"Enhance cultural exchange","id":"P323"},{"page":17,"category":"国际","section":"观点","side":"","chinese":"维持全球和平","english":"Maintain global peace","id":"P324"},{"page":17,"category":"国际","section":"观点","side":"","chinese":"推动技术和知识共享","english":"Encourage technology and knowledge sharing","id":"P325"},{"page":18,"category":"国际","section":"观点","side":"","chinese":"加强环境保护合作","english":"Strengthen environmental protection efforts","id":"P326"},{"page":18,"category":"国际","section":"观点","side":"","chinese":"提升全球健康水平","english":"Improve global health standards","id":"P327"},{"page":18,"category":"国际","section":"观点","side":"","chinese":"增强贸易往来","english":"Facilitate international trade","id":"P328"},{"page":18,"category":"国际","section":"观点","side":"","chinese":"促进旅游业发展","english":"Boost tourism industry","id":"P329"},{"page":18,"category":"国际","section":"观点","side":"","chinese":"提高国际教育机会","english":"Increase access to international education","id":"P330"},{"page":18,"category":"国际","section":"结果","side":"利","chinese":"提高资源利用效率","english":"Optimize resource utilization","id":"P331"},{"page":18,"category":"国际","section":"结果","side":"利","chinese":"增强各国间的互信","english":"Strengthen mutual trust among nations","id":"P332"},{"page":18,"category":"国际","section":"结果","side":"利","chinese":"提供更多就业机会","english":"Provide more job opportunities","id":"P333"},{"page":18,"category":"国际","section":"结果","side":"利","chinese":"推动全球创新","english":"Encourage global innovation","id":"P334"},{"page":18,"category":"国际","section":"结果","side":"利","chinese":"增强各国抗风险能力","english":"Strengthen resilience to global risks","id":"P335"},{"page":18,"category":"国际","section":"结果","side":"利","chinese":"促进技术进步","english":"Accelerate technological advancement","id":"P336"},{"page":18,"category":"国际","section":"结果","side":"利","chinese":"支持贫困国家发展","english":"Support development in poorer countries","id":"P337"},{"page":18,"category":"国际","section":"结果","side":"利","chinese":"提高各国的文化包容性","english":"Increase cultural inclusivity","id":"P338"},{"page":18,"category":"国际","section":"结果","side":"利","chinese":"促进公共卫生合作","english":"Enhance cooperation in public health","id":"P339"},{"page":18,"category":"国际","section":"结果","side":"利","chinese":"提高全球治理能力","english":"Improve global governance","id":"P340"},{"page":18,"category":"国际","section":"结果","side":"弊","chinese":"文化冲突的风险","english":"Risk of cultural conflicts","id":"P341"},{"page":18,"category":"国际","section":"结果","side":"弊","chinese":"加剧经济依赖","english":"Increase economic dependency","id":"P342"},{"page":18,"category":"国际","section":"结果","side":"弊","chinese":"造成环境污染","english":"Lead to environmental degradation","id":"P343"},{"page":18,"category":"国际","section":"结果","side":"弊","chinese":"造成经济不平等","english":"Exacerbate economic inequality","id":"P344"},{"page":18,"category":"国际","section":"结果","side":"弊","chinese":"可能导致就业流失","english":"Lead to job loss in certain sectors","id":"P345"},{"page":18,"category":"国际","section":"结果","side":"弊","chinese":"增加各国间的竞争","english":"Increase competition among nations","id":"P346"},{"page":18,"category":"国际","section":"结果","side":"弊","chinese":"削弱国家主权","english":"Erode national sovereignty","id":"P347"},{"page":18,"category":"国际","section":"结果","side":"弊","chinese":"导致资源争夺","english":"Cause resource conflicts","id":"P348"},{"page":18,"category":"国际","section":"结果","side":"弊","chinese":"可能引发跨国犯罪","english":"Facilitate transnational crime","id":"P349"},{"page":18,"category":"国际","section":"结果","side":"弊","chinese":"扰乱本土文化","english":"Disturb local cultures","id":"P350"},{"page":19,"category":"国际","section":"原因","side":"","chinese":"全球化进程的加快","english":"Rapid pace of globalization","id":"P351"},{"page":19,"category":"国际","section":"原因","side":"","chinese":"技术进步缩短距离","english":"Technological advancements reducing distances","id":"P352"},{"page":19,"category":"国际","section":"原因","side":"","chinese":"跨国公司的扩张","english":"Expansion of multinational corporations","id":"P353"},{"page":19,"category":"国际","section":"原因","side":"","chinese":"贸易自由化的推动","english":"Promotion of trade liberalization","id":"P354"},{"page":19,"category":"国际","section":"原因","side":"","chinese":"环境问题的全球性","english":"Global nature of environmental issues","id":"P355"},{"page":19,"category":"国际","section":"原因","side":"","chinese":"全球对和平的需求","english":"Universal demand for peace","id":"P356"},{"page":19,"category":"国际","section":"原因","side":"","chinese":"旅游业的快速发展","english":"Rapid growth in tourism","id":"P357"},{"page":19,"category":"国际","section":"原因","side":"","chinese":"对多元文化的认可","english":"Increase in cultural awareness and acceptance","id":"P358"},{"page":19,"category":"国际","section":"原因","side":"","chinese":"信息传播速度加快","english":"Faster spread of information","id":"P359"},{"page":19,"category":"国际","section":"原因","side":"","chinese":"国际组织的影响力增强","english":"Growing influence of international organizations","id":"P360"},{"page":19,"category":"犯罪","section":"观点","side":"","chinese":"加强法律震慑力","english":"Strengthen the deterrent effect of laws","id":"P361"},{"page":19,"category":"犯罪","section":"观点","side":"","chinese":"提高犯罪预防措施","english":"Improve crime prevention measures","id":"P362"},{"page":19,"category":"犯罪","section":"观点","side":"","chinese":"提升公民安全感","english":"Enhance citizens' sense of security","id":"P363"},{"page":19,"category":"犯罪","section":"观点","side":"","chinese":"保护社会秩序","english":"Maintain social order","id":"P364"},{"page":19,"category":"犯罪","section":"观点","side":"","chinese":"推动社会公正","english":"Promote social justice","id":"P365"},{"page":19,"category":"犯罪","section":"观点","side":"","chinese":"提高司法系统的透明度","english":"Increase transparency of the judicial system","id":"P366"},{"page":19,"category":"犯罪","section":"观点","side":"","chinese":"鼓励犯罪矫正与改造","english":"Support criminal rehabilitation","id":"P367"},{"page":19,"category":"犯罪","section":"观点","side":"","chinese":"保障受害者权利","english":"Protect the rights of victims","id":"P368"},{"page":19,"category":"犯罪","section":"观点","side":"","chinese":"强化社区安全措施","english":"Enhance community safety measures","id":"P369"},{"page":19,"category":"犯罪","section":"观点","side":"","chinese":"促进社会的长远稳定","english":"Foster long-term social stability","id":"P370"},{"page":19,"category":"犯罪","section":"结果","side":"利","chinese":"减少犯罪率","english":"Reduce crime rates","id":"P371"},{"page":20,"category":"犯罪","section":"结果","side":"利","chinese":"增强公众安全感","english":"Enhance public safety","id":"P372"},{"page":20,"category":"犯罪","section":"结果","side":"利","chinese":"防止犯罪分子再次作案","english":"Prevent reoffending","id":"P373"},{"page":20,"category":"犯罪","section":"结果","side":"利","chinese":"提高法律威慑力","english":"Increase the deterrence of laws","id":"P374"},{"page":20,"category":"犯罪","section":"结果","side":"利","chinese":"加强社区凝聚力","english":"Strengthen community cohesion","id":"P375"},{"page":20,"category":"犯罪","section":"结果","side":"利","chinese":"支持受害者的权利保障","english":"Protect victims' rights","id":"P376"},{"page":20,"category":"犯罪","section":"结果","side":"利","chinese":"提升社会的稳定性","english":"Increase social stability","id":"P377"},{"page":20,"category":"犯罪","section":"结果","side":"利","chinese":"提供就业和教育机会","english":"Provide job and educational opportunities for offenders","id":"P378"},{"page":20,"category":"犯罪","section":"结果","side":"利","chinese":"促进社会和谐与公平","english":"Foster social harmony and fairness","id":"P379"},{"page":20,"category":"犯罪","section":"结果","side":"利","chinese":"提高人们的法治意识","english":"Raise public awareness of the rule of law","id":"P380"},{"page":20,"category":"犯罪","section":"结果","side":"弊","chinese":"加重监狱系统负担","english":"Increase the burden on the prison system","id":"P381"},{"page":20,"category":"犯罪","section":"结果","side":"弊","chinese":"可能导致社会排斥","english":"Lead to social exclusion of offenders","id":"P382"},{"page":20,"category":"犯罪","section":"结果","side":"弊","chinese":"造成执法成本高昂","english":"Lead to high costs of law enforcement","id":"P383"},{"page":20,"category":"犯罪","section":"结果","side":"弊","chinese":"引发对轻罪过度惩罚","english":"Concerns of over-punishing minor offenses","id":"P384"},{"page":20,"category":"犯罪","section":"结果","side":"弊","chinese":"可能增加青少年犯罪风险","english":"May increase risk of juvenile delinquency","id":"P385"},{"page":20,"category":"犯罪","section":"结果","side":"弊","chinese":"导致再犯率居高不下","english":"Contribute to high recidivism rates","id":"P386"},{"page":20,"category":"犯罪","section":"结果","side":"弊","chinese":"影响犯罪者的心理健康","english":"Affect offenders' mental health","id":"P387"},{"page":20,"category":"犯罪","section":"结果","side":"弊","chinese":"扰乱社会整体和谐","english":"Disturb overall social harmony","id":"P388"},{"page":20,"category":"犯罪","section":"结果","side":"弊","chinese":"执行中可能出现司法不公","english":"Result in potential judicial injustice","id":"P389"},{"page":20,"category":"犯罪","section":"结果","side":"弊","chinese":"剥夺犯罪者的改过自新机会","english":"Limit opportunities for offenders’ rehabilitation","id":"P390"},{"page":20,"category":"犯罪","section":"原因","side":"","chinese":"贫富差距扩大","english":"Widening wealth gap","id":"P391"},{"page":20,"category":"犯罪","section":"原因","side":"","chinese":"教育资源不足","english":"Lack of educational resources","id":"P392"},{"page":20,"category":"犯罪","section":"原因","side":"","chinese":"青少年家庭环境不良","english":"Poor family environment for juveniles","id":"P393"},{"page":20,"category":"犯罪","section":"原因","side":"","chinese":"失业率上升","english":"Rising unemployment rates","id":"P394"},{"page":20,"category":"犯罪","section":"原因","side":"","chinese":"社会阶层固化","english":"Social stratification","id":"P395"},{"page":20,"category":"犯罪","section":"原因","side":"","chinese":"吸毒酗酒等成瘾问题","english":"Addiction issues such as drug and alcohol abuse","id":"P396"},{"page":20,"category":"犯罪","section":"原因","side":"","chinese":"法律意识淡薄","english":"Weak awareness of the law","id":"P397"},{"page":20,"category":"犯罪","section":"原因","side":"","chinese":"网络犯罪技术普及","english":"Growth in cybercrime technologies","id":"P398"},{"page":21,"category":"犯罪","section":"原因","side":"","chinese":"媒体暴力和负面影响","english":"Influence of media violence and negativity","id":"P399"},{"page":21,"category":"犯罪","section":"原因","side":"","chinese":"司法体系漏洞","english":"Loopholes in the judicial system","id":"P400"},{"page":21,"category":"文化","section":"观点","side":"","chinese":"保护传统文化","english":"Preserve traditional culture","id":"P401"},{"page":21,"category":"文化","section":"观点","side":"","chinese":"促进文化多样性","english":"Promote cultural diversity","id":"P402"},{"page":21,"category":"文化","section":"观点","side":"","chinese":"加强跨文化交流","english":"Strengthen cross-cultural communication","id":"P403"},{"page":21,"category":"文化","section":"观点","side":"","chinese":"提高文化认同感","english":"Enhance cultural identity","id":"P404"},{"page":21,"category":"文化","section":"观点","side":"","chinese":"推动文化遗产保护","english":"Protect cultural heritage","id":"P405"},{"page":21,"category":"文化","section":"观点","side":"","chinese":"鼓励本土艺术发展","english":"Encourage the development of local arts","id":"P406"},{"page":21,"category":"文化","section":"观点","side":"","chinese":"提高公众对文化的理解","english":"Increase public understanding of culture","id":"P407"},{"page":21,"category":"文化","section":"观点","side":"","chinese":"促进国际间的文化理解","english":"Foster international cultural understanding","id":"P408"},{"page":21,"category":"文化","section":"观点","side":"","chinese":"推动文化创新","english":"Foster cultural innovation","id":"P409"},{"page":21,"category":"文化","section":"观点","side":"","chinese":"保护少数民族文化","english":"Protect minority cultures","id":"P410"},{"page":21,"category":"文化","section":"结果","side":"利","chinese":"增强国家认同感","english":"Enhance national identity","id":"P411"},{"page":21,"category":"文化","section":"结果","side":"利","chinese":"提高对本国历史的认知","english":"Increase awareness of national history","id":"P412"},{"page":21,"category":"文化","section":"结果","side":"利","chinese":"支持文化旅游业发展","english":"Support the growth of cultural tourism","id":"P413"},{"page":21,"category":"文化","section":"结果","side":"利","chinese":"提供多元化的教育资源","english":"Provide diverse educational resources","id":"P414"},{"page":21,"category":"文化","section":"结果","side":"利","chinese":"促进社会包容和理解","english":"Foster social inclusion and understanding","id":"P415"},{"page":21,"category":"文化","section":"结果","side":"利","chinese":"激励创意产业发展","english":"Stimulate the creative industries","id":"P416"},{"page":21,"category":"文化","section":"结果","side":"利","chinese":"保留文化传承","english":"Ensure the preservation of cultural heritage","id":"P417"},{"page":21,"category":"文化","section":"结果","side":"利","chinese":"推动本土经济发展","english":"Boost the local economy","id":"P418"},{"page":21,"category":"文化","section":"结果","side":"利","chinese":"提高公众文化素养","english":"Improve public cultural literacy","id":"P419"},{"page":21,"category":"文化","section":"结果","side":"利","chinese":"增加国际文化影响力","english":"Increase international cultural influence","id":"P420"},{"page":22,"category":"文化","section":"结果","side":"弊","chinese":"可能导致文化冲突","english":"May lead to cultural conflicts","id":"P421"},{"page":22,"category":"文化","section":"结果","side":"弊","chinese":"引发文化同质化的风险","english":"Risk of cultural homogenization","id":"P422"},{"page":22,"category":"文化","section":"结果","side":"弊","chinese":"造成传统文化的流失","english":"Cause the loss of traditional culture","id":"P423"},{"page":22,"category":"文化","section":"结果","side":"弊","chinese":"可能忽视少数民族的声音","english":"May overlook minority voices","id":"P424"},{"page":22,"category":"文化","section":"结果","side":"弊","chinese":"导致文化商业化","english":"Lead to the commercialization of culture","id":"P425"},{"page":22,"category":"文化","section":"结果","side":"弊","chinese":"对本土文化形成冲击","english":"Impact local cultures negatively","id":"P426"},{"page":22,"category":"文化","section":"结果","side":"弊","chinese":"加剧代际文化差异","english":"Increase generational cultural gaps","id":"P427"},{"page":22,"category":"文化","section":"结果","side":"弊","chinese":"可能引起民族主义情绪","english":"May trigger nationalist sentiments","id":"P428"},{"page":22,"category":"文化","section":"结果","side":"弊","chinese":"可能忽视其他社会问题","english":"Divert attention from other social issues","id":"P429"},{"page":22,"category":"文化","section":"结果","side":"弊","chinese":"导致文化偏见和刻板印象","english":"Lead to cultural bias and stereotypes","id":"P430"},{"page":22,"category":"文化","section":"原因","side":"","chinese":"全球化加速文化传播","english":"Globalization accelerating cultural exchange","id":"P431"},{"page":22,"category":"文化","section":"原因","side":"","chinese":"教育普及带来多元文化影响","english":"The spread of education bringing multicultural influences","id":"P432"},{"page":22,"category":"文化","section":"原因","side":"","chinese":"媒体和互联网的普及","english":"The rise of media and the internet","id":"P433"},{"page":22,"category":"文化","section":"原因","side":"","chinese":"文化旅游的发展","english":"The growth of cultural tourism","id":"P434"},{"page":22,"category":"文化","section":"原因","side":"","chinese":"经济发展推动文化交流","english":"Economic development fostering cultural exchange","id":"P435"},{"page":22,"category":"文化","section":"原因","side":"","chinese":"年轻一代对多元文化的兴趣","english":"Growing interest in multiculturalism among the youth","id":"P436"},{"page":22,"category":"文化","section":"原因","side":"","chinese":"移民和流动人口增加","english":"Increased migration and mobility","id":"P437"},{"page":22,"category":"文化","section":"原因","side":"","chinese":"政府政策推动文化保护","english":"Government policies promoting cultural preservation","id":"P438"},{"page":22,"category":"文化","section":"原因","side":"","chinese":"本土文化教育不足","english":"Insufficient education on local culture","id":"P439"},{"page":22,"category":"文化","section":"原因","side":"","chinese":"商业化对文化的影响","english":"Commercialization influencing culture","id":"P440"},{"page":22,"category":"旅游","section":"观点","side":"","chinese":"促进经济发展","english":"Boost economic development","id":"P441"},{"page":22,"category":"旅游","section":"观点","side":"","chinese":"推动文化交流","english":"Foster cultural exchange","id":"P442"},{"page":22,"category":"旅游","section":"观点","side":"","chinese":"保护自然和文化遗产","english":"Protect natural and cultural heritage","id":"P443"},{"page":22,"category":"旅游","section":"观点","side":"","chinese":"增加就业机会","english":"Create employment opportunities","id":"P444"},{"page":23,"category":"旅游","section":"观点","side":"","chinese":"提高国家知名度","english":"Enhance national visibility","id":"P445"},{"page":23,"category":"旅游","section":"观点","side":"","chinese":"加强国际理解和友谊","english":"Strengthen international understanding and friendships","id":"P446"},{"page":23,"category":"旅游","section":"观点","side":"","chinese":"丰富教育资源","english":"Enrich educational resources","id":"P447"},{"page":23,"category":"旅游","section":"观点","side":"","chinese":"推动基础设施建设","english":"Improve infrastructure","id":"P448"},{"page":23,"category":"旅游","section":"观点","side":"","chinese":"提升本地人生活水平","english":"Improve local quality of life","id":"P449"},{"page":23,"category":"旅游","section":"观点","side":"","chinese":"鼓励可持续旅游","english":"Encourage sustainable tourism","id":"P450"},{"page":23,"category":"旅游","section":"结果","side":"利","chinese":"带来经济收入","english":"Generate economic revenue","id":"P451"},{"page":23,"category":"旅游","section":"结果","side":"利","chinese":"提供更多就业岗位","english":"Provide more job opportunities","id":"P452"},{"page":23,"category":"旅游","section":"结果","side":"利","chinese":"增强文化认同感","english":"Strengthen cultural identity","id":"P453"},{"page":23,"category":"旅游","section":"结果","side":"利","chinese":"改善交通和设施","english":"Improve transportation and facilities","id":"P454"},{"page":23,"category":"旅游","section":"结果","side":"利","chinese":"提高公众环境意识","english":"Raise public environmental awareness","id":"P455"},{"page":23,"category":"旅游","section":"结果","side":"利","chinese":"增强国际合作和理解","english":"Promote international cooperation and understanding","id":"P456"},{"page":23,"category":"旅游","section":"结果","side":"利","chinese":"推动地方经济发展","english":"Drive local economic growth","id":"P457"},{"page":23,"category":"旅游","section":"结果","side":"利","chinese":"促进文化保护","english":"Support cultural preservation","id":"P458"},{"page":23,"category":"旅游","section":"结果","side":"利","chinese":"提供学习和交流机会","english":"Provide learning and exchange opportunities","id":"P459"},{"page":23,"category":"旅游","section":"结果","side":"利","chinese":"促进社会包容和多样性","english":"Encourage social inclusion and diversity","id":"P460"},{"page":23,"category":"旅游","section":"结果","side":"弊","chinese":"破坏自然环境","english":"Damage the natural environment","id":"P461"},{"page":23,"category":"旅游","section":"结果","side":"弊","chinese":"导致文化商业化","english":"Lead to the commercialization of culture","id":"P462"},{"page":23,"category":"旅游","section":"结果","side":"弊","chinese":"加剧本地生活成本","english":"Increase local cost of living","id":"P463"},{"page":23,"category":"旅游","section":"结果","side":"弊","chinese":"造成拥挤和污染","english":"Cause congestion and pollution","id":"P464"},{"page":23,"category":"旅游","section":"结果","side":"弊","chinese":"增加资源消耗","english":"Increase resource consumption","id":"P465"},{"page":23,"category":"旅游","section":"结果","side":"弊","chinese":"导致传统生活方式消失","english":"Contribute to the loss of traditional lifestyles","id":"P466"},{"page":23,"category":"旅游","section":"结果","side":"弊","chinese":"增加犯罪率","english":"Increase crime rates","id":"P467"},{"page":23,"category":"旅游","section":"结果","side":"弊","chinese":"对本土文化产生负面影响","english":"Have a negative impact on local culture","id":"P468"},{"page":23,"category":"旅游","section":"结果","side":"弊","chinese":"增加基础设施维护费用","english":"Raise infrastructure maintenance costs","id":"P469"},{"page":24,"category":"旅游","section":"结果","side":"弊","chinese":"可能影响公共安全","english":"Pose risks to public safety","id":"P470"},{"page":24,"category":"旅游","section":"原因","side":"","chinese":"全球化促进了旅游发展","english":"Globalization promoting tourism development","id":"P471"},{"page":24,"category":"旅游","section":"原因","side":"","chinese":"经济发展提升了旅游需求","english":"Economic growth increasing demand for tourism","id":"P472"},{"page":24,"category":"旅游","section":"原因","side":"","chinese":"媒体和社交网络的影响","english":"Influence of media and social networks","id":"P473"},{"page":24,"category":"旅游","section":"原因","side":"","chinese":"政府对旅游业的支持","english":"Support from government policies","id":"P474"},{"page":24,"category":"旅游","section":"原因","side":"","chinese":"教育和收入水平提升","english":"Rising levels of education and income","id":"P475"},{"page":24,"category":"旅游","section":"原因","side":"","chinese":"低成本航空的普及普及","english":"The spread of low-cost airlines","id":"P476"},{"page":24,"category":"旅游","section":"原因","side":"","chinese":"增强的人们对文化的兴趣","english":"Growing public interest in culture","id":"P477"},{"page":24,"category":"旅游","section":"原因","side":"","chinese":"城市化进程加快","english":"The acceleration of urbanization","id":"P478"},{"page":24,"category":"旅游","section":"原因","side":"","chinese":"文化遗产的保护需求","english":"Increase in demand for heritage preservation","id":"P479"},{"page":24,"category":"旅游","section":"原因","side":"","chinese":"政府和企业的市场推广","english":"Marketing by governments and businesses","id":"P480"},{"page":24,"category":"环境","section":"观点","side":"","chinese":"保护自然资源","english":"Protect natural resources","id":"P481"},{"page":24,"category":"环境","section":"观点","side":"","chinese":"减少碳排放","english":"Reduce carbon emissions","id":"P482"},{"page":24,"category":"环境","section":"观点","side":"","chinese":"推动可再生能源发展","english":"Promote renewable energy","id":"P483"},{"page":24,"category":"环境","section":"观点","side":"","chinese":"提高公众环保意识","english":"Raise public environmental awareness","id":"P484"},{"page":24,"category":"环境","section":"观点","side":"","chinese":"实现可持续发展","english":"Achieve sustainable development","id":"P485"},{"page":24,"category":"环境","section":"观点","side":"","chinese":"加强环境保护立法","english":"Strengthen environmental legislation","id":"P486"},{"page":24,"category":"环境","section":"观点","side":"","chinese":"推广绿色交通","english":"Promote green transportation","id":"P487"},{"page":24,"category":"环境","section":"观点","side":"","chinese":"鼓励废物回收和再利用","english":"Encourage waste recycling and reuse","id":"P488"},{"page":24,"category":"环境","section":"观点","side":"","chinese":"保护生物多样性","english":"Protect biodiversity","id":"P489"},{"page":24,"category":"环境","section":"观点","side":"","chinese":"控制工业污染","english":"Control industrial pollution","id":"P490"},{"page":25,"category":"环境","section":"结果","side":"利","chinese":"提高生活质量","english":"Improve quality of life","id":"P491"},{"page":25,"category":"环境","section":"结果","side":"利","chinese":"保护生态系统","english":"Preserve ecosystems","id":"P492"},{"page":25,"category":"环境","section":"结果","side":"利","chinese":"减少空气和水污染","english":"Reduce air and water pollution","id":"P493"},{"page":25,"category":"环境","section":"结果","side":"利","chinese":"增强公共健康","english":"Promote public health","id":"P494"},{"page":25,"category":"环境","section":"结果","side":"利","chinese":"减少资源浪费","english":"Reduce resource wastage","id":"P495"},{"page":25,"category":"环境","section":"结果","side":"利","chinese":"促进可持续经济增长","english":"Promote sustainable economic growth","id":"P496"},{"page":25,"category":"环境","section":"结果","side":"利","chinese":"支持绿色就业机会","english":"Create green job opportunities","id":"P497"},{"page":25,"category":"环境","section":"结果","side":"利","chinese":"改善气候变化影响","english":"Mitigate effects of climate change","id":"P498"},{"page":25,"category":"环境","section":"结果","side":"利","chinese":"提高农业生产力","english":"Increase agricultural productivity","id":"P499"},{"page":25,"category":"环境","section":"结果","side":"利","chinese":"保持美丽自然景观","english":"Preserve beautiful natural landscapes","id":"P500"},{"page":25,"category":"环境","section":"结果","side":"弊","chinese":"增加企业运营成本","english":"Increase operating costs for businesses","id":"P501"},{"page":25,"category":"环境","section":"结果","side":"弊","chinese":"可能影响经济增长","english":"Potentially impact economic growth","id":"P502"},{"page":25,"category":"环境","section":"结果","side":"弊","chinese":"造成产品价格上涨","english":"Lead to higher product prices","id":"P503"},{"page":25,"category":"环境","section":"结果","side":"弊","chinese":"公众参与度有限","english":"Limited public participation","id":"P504"},{"page":25,"category":"环境","section":"结果","side":"弊","chinese":"需要较长时间才能见效","english":"Takes a long time to show results","id":"P505"},{"page":25,"category":"环境","section":"结果","side":"弊","chinese":"可再生能源技术成本较高","english":"High costs of renewable energy technology","id":"P506"},{"page":25,"category":"环境","section":"结果","side":"弊","chinese":"发展中国家资源有限","english":"Limited resources in developing countries","id":"P507"},{"page":25,"category":"环境","section":"结果","side":"弊","chinese":"增加政府财政负担","english":"Increase government financial burden","id":"P508"},{"page":25,"category":"环境","section":"结果","side":"弊","chinese":"一些环保政策可能影响就业","english":"Some policies may affect employment","id":"P509"},{"page":25,"category":"环境","section":"结果","side":"弊","chinese":"难以执行和监管","english":"Difficult to enforce and regulate","id":"P510"},{"page":25,"category":"环境","section":"原因","side":"","chinese":"工业化进程加速","english":"The acceleration of industrialization","id":"P511"},{"page":25,"category":"环境","section":"原因","side":"","chinese":"城市化带来污染问题","english":"Urbanization causing pollution issues","id":"P512"},{"page":25,"category":"环境","section":"原因","side":"","chinese":"交通工具普及导致排放增加","english":"Increased emissions from widespread vehicle use","id":"P513"},{"page":25,"category":"环境","section":"原因","side":"","chinese":"人口增长加剧资源消耗","english":"Population growth increasing resource consumption","id":"P514"},{"page":25,"category":"环境","section":"原因","side":"","chinese":"对自然资源的过度开发","english":"Overexploitation of natural resources","id":"P515"},{"page":26,"category":"环境","section":"原因","side":"","chinese":"气候变化带来的环境压力","english":"Environmental pressure from climate change","id":"P516"},{"page":26,"category":"环境","section":"原因","side":"","chinese":"农业集约化导致环境退化","english":"Environmental degradation from intensive agriculture","id":"P517"},{"page":26,"category":"环境","section":"原因","side":"","chinese":"缺乏环保意识和教育","english":"Lack of environmental awareness and education","id":"P518"},{"page":26,"category":"环境","section":"原因","side":"","chinese":"环保政策和立法不完善","english":"Inadequate environmental policies and legislation","id":"P519"},{"page":26,"category":"环境","section":"原因","side":"","chinese":"科技发展带来资源需求增加","english":"Increased resource demand due to technological development","id":"P520"},{"page":26,"category":"健康","section":"观点","side":"","chinese":"提高公共健康意识","english":"Raise public health awareness","id":"P521"},{"page":26,"category":"健康","section":"观点","side":"","chinese":"推广健康生活方式","english":"Promote a healthy lifestyle","id":"P522"},{"page":26,"category":"健康","section":"观点","side":"","chinese":"增强预防性医疗措施","english":"Strengthen preventive healthcare","id":"P523"},{"page":26,"category":"健康","section":"观点","side":"","chinese":"支持全民健身","english":"Encourage public fitness","id":"P524"},{"page":26,"category":"健康","section":"观点","side":"","chinese":"增加心理健康支持","english":"Increase mental health support","id":"P525"},{"page":26,"category":"健康","section":"观点","side":"","chinese":"提高食品安全标准","english":"Improve food safety standards","id":"P526"},{"page":26,"category":"健康","section":"观点","side":"","chinese":"控制传染病传播","english":"Control the spread of infectious diseases","id":"P527"},{"page":26,"category":"健康","section":"观点","side":"","chinese":"推广健康饮食","english":"Promote healthy eating","id":"P528"},{"page":26,"category":"健康","section":"观点","side":"","chinese":"加强环境卫生管理","english":"Improve environmental sanitation","id":"P529"},{"page":26,"category":"健康","section":"观点","side":"","chinese":"提供全民医疗保障","english":"Provide universal healthcare coverage","id":"P530"},{"page":26,"category":"健康","section":"结果","side":"利","chinese":"提高生活质量","english":"Improve quality of life","id":"P531"},{"page":26,"category":"健康","section":"结果","side":"利","chinese":"减少医疗支出","english":"Reduce healthcare costs","id":"P532"},{"page":26,"category":"健康","section":"结果","side":"利","chinese":"降低慢性病发病率","english":"Reduce chronic disease rates","id":"P533"},{"page":26,"category":"健康","section":"结果","side":"利","chinese":"延长人均寿命","english":"Increase life expectancy","id":"P534"},{"page":26,"category":"健康","section":"结果","side":"利","chinese":"增强生产力和经济增长","english":"Boost productivity and economic growth","id":"P535"},{"page":26,"category":"健康","section":"结果","side":"利","chinese":"减轻公共医疗系统负担","english":"Ease the burden on public healthcare systems","id":"P536"},{"page":26,"category":"健康","section":"结果","side":"利","chinese":"提升整体社会福利","english":"Improve overall social welfare","id":"P537"},{"page":27,"category":"健康","section":"结果","side":"利","chinese":"提高工作效率","english":"Enhance work efficiency","id":"P538"},{"page":27,"category":"健康","section":"结果","side":"利","chinese":"促进心理健康","english":"Promote mental well-being","id":"P539"},{"page":27,"category":"健康","section":"结果","side":"利","chinese":"提高教育和宣传效果","english":"Increase the impact of education and awareness","id":"P540"},{"page":27,"category":"健康","section":"结果","side":"弊","chinese":"增加个人和政府医疗开支","english":"Increase healthcare costs for individuals and governments","id":"P541"},{"page":27,"category":"健康","section":"结果","side":"弊","chinese":"健康产品和服务价格较高","english":"High costs of health products and services","id":"P542"},{"page":27,"category":"健康","section":"结果","side":"弊","chinese":"可能限制个人选择","english":"Limit personal choice","id":"P543"},{"page":27,"category":"健康","section":"结果","side":"弊","chinese":"健康政策执行难度较大","english":"Challenges in enforcing health policies","id":"P544"},{"page":27,"category":"健康","section":"结果","side":"弊","chinese":"心理健康问题易被忽视","english":"Mental health issues may be overlooked","id":"P545"},{"page":27,"category":"健康","section":"结果","side":"弊","chinese":"对某些疾病预防效果有限","english":"Limited effectiveness in preventing certain diseases","id":"P546"},{"page":27,"category":"健康","section":"结果","side":"弊","chinese":"可能导致资源分配不均","english":"May lead to unequal resource distribution","id":"P547"},{"page":27,"category":"健康","section":"结果","side":"弊","chinese":"增加医护人员压力","english":"Increase pressure on healthcare workers","id":"P548"},{"page":27,"category":"健康","section":"结果","side":"弊","chinese":"健康检测可能侵犯隐私","english":"Health screening may infringe on privacy","id":"P549"},{"page":27,"category":"健康","section":"结果","side":"弊","chinese":"可能带来偏见和歧视","english":"May result in bias and discrimination","id":"P550"},{"page":27,"category":"健康","section":"原因","side":"","chinese":"城市化导致生活节奏加快","english":"Urbanization accelerating lifestyle pace","id":"P551"},{"page":27,"category":"健康","section":"原因","side":"","chinese":"不健康饮食习惯的普及","english":"Spread of unhealthy eating habits","id":"P552"},{"page":27,"category":"健康","section":"原因","side":"","chinese":"缺乏运动导致健康问题","english":"Sedentary lifestyle causing health issues","id":"P553"},{"page":27,"category":"健康","section":"原因","side":"","chinese":"工作压力和心理健康问题增加","english":"Increase in work stress and mental health issues","id":"P554"},{"page":27,"category":"健康","section":"原因","side":"","chinese":"医疗资源分布不均","english":"Unequal distribution of healthcare resources","id":"P555"},{"page":27,"category":"健康","section":"原因","side":"","chinese":"科技发展导致生活方式变化","english":"Technological advancements changing lifestyles","id":"P556"},{"page":27,"category":"健康","section":"原因","side":"","chinese":"人口老龄化带来的医疗需求增长","english":"Rising healthcare demand due to aging population","id":"P557"},{"page":27,"category":"健康","section":"原因","side":"","chinese":"对预防性健康教育的关注不足","english":"Insufficient focus on preventive health education","id":"P558"},{"page":27,"category":"健康","section":"原因","side":"","chinese":"环境污染对健康的影响","english":"Impact of environmental pollution on health","id":"P559"},{"page":27,"category":"健康","section":"原因","side":"","chinese":"缺乏对健康的全面认知","english":"Lack of comprehensive understanding of health","id":"P560"},{"page":28,"category":"工作","section":"观点","side":"","chinese":"提高工作效率","english":"Improve work efficiency","id":"P561"},{"page":28,"category":"工作","section":"观点","side":"","chinese":"增强员工幸福感","english":"Enhance employee well-being","id":"P562"},{"page":28,"category":"工作","section":"观点","side":"","chinese":"支持远程办公","english":"Encourage remote work","id":"P563"},{"page":28,"category":"工作","section":"观点","side":"","chinese":"推广工作与生活平衡","english":"Promote work-life balance","id":"P564"},{"page":28,"category":"工作","section":"观点","side":"","chinese":"提升职业发展机会","english":"Boost career development opportunities","id":"P565"},{"page":28,"category":"工作","section":"观点","side":"","chinese":"提高员工归属感","english":"Strengthen employee sense of belonging","id":"P566"},{"page":28,"category":"工作","section":"观点","side":"","chinese":"推动团队合作能力","english":"Foster teamwork skills","id":"P567"},{"page":28,"category":"工作","section":"观点","side":"","chinese":"提高企业社会责任感","english":"Increase corporate social responsibility","id":"P568"},{"page":28,"category":"工作","section":"观点","side":"","chinese":"减少工作场所压力","english":"Reduce workplace stress","id":"P569"},{"page":28,"category":"工作","section":"观点","side":"","chinese":"推动技能提升和培训","english":"Foster skill development and training","id":"P570"},{"page":28,"category":"工作","section":"结果","side":"利","chinese":"提高生产力","english":"Boost productivity","id":"P571"},{"page":28,"category":"工作","section":"结果","side":"利","chinese":"增强员工的工作满意度","english":"Increase job satisfaction","id":"P572"},{"page":28,"category":"工作","section":"结果","side":"利","chinese":"降低员工流动率","english":"Reduce employee turnover","id":"P573"},{"page":28,"category":"工作","section":"结果","side":"利","chinese":"提升公司竞争力","english":"Increase company competitiveness","id":"P574"},{"page":28,"category":"工作","section":"结果","side":"利","chinese":"促进员工职业成长","english":"Support career growth","id":"P575"},{"page":28,"category":"工作","section":"结果","side":"利","chinese":"提供更多灵活性","english":"Offer more flexibility","id":"P576"},{"page":28,"category":"工作","section":"结果","side":"利","chinese":"减少通勤时间","english":"Reduce commuting time","id":"P577"},{"page":28,"category":"工作","section":"结果","side":"利","chinese":"提升创新和创造力","english":"Encourage innovation and creativity","id":"P578"},{"page":28,"category":"工作","section":"结果","side":"利","chinese":"提高员工健康水平","english":"Improve employee health","id":"P579"},{"page":28,"category":"工作","section":"结果","side":"利","chinese":"支持家庭和工作的平衡","english":"Support work-family balance","id":"P580"},{"page":28,"category":"工作","section":"结果","side":"弊","chinese":"增加管理难度","english":"Increase management challenges","id":"P581"},{"page":28,"category":"工作","section":"结果","side":"弊","chinese":"可能导致工作与生活界限模糊","english":"Blur work-life boundaries","id":"P582"},{"page":28,"category":"工作","section":"结果","side":"弊","chinese":"增加对员工的压力","english":"Increase pressure on employees","id":"P583"},{"page":28,"category":"工作","section":"结果","side":"弊","chinese":"影响团队凝聚力","english":"Impact team cohesion","id":"P584"},{"page":28,"category":"工作","section":"结果","side":"弊","chinese":"可能削弱公司文化","english":"May weaken company culture","id":"P585"},{"page":29,"category":"工作","section":"结果","side":"弊","chinese":"引发员工对晋升机会的焦虑","english":"Cause anxiety over career advancement","id":"P586"},{"page":29,"category":"工作","section":"结果","side":"弊","chinese":"可能导致长时间工作","english":"Lead to extended working hours","id":"P587"},{"page":29,"category":"工作","section":"结果","side":"弊","chinese":"技术依赖性增加","english":"Increase dependency on technology","id":"P588"},{"page":29,"category":"工作","section":"结果","side":"弊","chinese":"可能影响工作质量","english":"May affect work quality","id":"P589"},{"page":29,"category":"工作","section":"结果","side":"弊","chinese":"产生健康问题,如职业倦怠","english":"Lead to health issues like burnout","id":"P590"},{"page":29,"category":"工作","section":"原因","side":"","chinese":"科技进步改变工作方式","english":"Technological advancements changing work styles","id":"P591"},{"page":29,"category":"工作","section":"原因","side":"","chinese":"全球化带来的竞争加剧","english":"Increased competition due to globalization","id":"P592"},{"page":29,"category":"工作","section":"原因","side":"","chinese":"城市化导致通勤需求上升","english":"Urbanization increasing commuting demands","id":"P593"},{"page":29,"category":"工作","section":"原因","side":"","chinese":"员工对职业发展的期望上升","english":"Rising expectations for career advancement","id":"P594"},{"page":29,"category":"工作","section":"原因","side":"","chinese":"对灵活性的需求增加","english":"Growing demand for flexibility","id":"P595"},{"page":29,"category":"工作","section":"原因","side":"","chinese":"现代工作节奏加快","english":"Faster pace of modern work","id":"P596"},{"page":29,"category":"工作","section":"原因","side":"","chinese":"家庭责任的压力增大","english":"Growing pressure from family responsibilities","id":"P597"},{"page":29,"category":"工作","section":"原因","side":"","chinese":"对技术技能的需求增加","english":"Increasing demand for technical skills","id":"P598"},{"page":29,"category":"工作","section":"原因","side":"","chinese":"工作压力和心理健康问题增多","english":"More work stress and mental health issues","id":"P599"},{"page":29,"category":"工作","section":"原因","side":"","chinese":"对工作和生活平衡的关注增加","english":"Greater focus on work-life balance","id":"P600"}]</script>
+  <script>
+    (() => {
+      "use strict";
+
+      const STORAGE_KEY = "ielts-opinion-cards-v1";
+      const POINTS = JSON.parse(document.getElementById("points-data").textContent);
+      const categories = ["教育", "科技", "社会", "政府", "媒体", "国际", "犯罪", "文化", "旅游", "环境", "健康", "工作"];
+      const categoryRank = new Map(categories.map((name, index) => [name, index]));
+      const sectionRank = new Map([["短句", 0], ["观点", 1], ["结果", 2], ["原因", 3]]);
+      const usageOrder = ["万能论证短句", "观点短语", "结果分析·利", "结果分析·弊", "原因分析"];
+      const normalPoints = POINTS.map((item) => ({
+        ...item,
+        usage: item.section === "结果" ? `结果分析·${item.side}` : item.section === "短句" ? "万能论证短句" : item.section === "观点" ? "观点短语" : "原因分析",
+      })).sort((a, b) =>
+        categoryRank.get(a.category) - categoryRank.get(b.category) ||
+        sectionRank.get(a.section) - sectionRank.get(b.section) ||
+        String(a.side).localeCompare(String(b.side), "zh") ||
+        a.id.localeCompare(b.id)
+      );
+      const byId = new Map(normalPoints.map((item) => [item.id, item]));
+
+      const saved = readSaved();
+      const statuses = saved.statuses && typeof saved.statuses === "object" ? saved.statuses : {};
+      const stars = saved.stars && typeof saved.stars === "object" ? saved.stars : {};
+      const state = {
+        category: categories.includes(saved.category) ? saved.category : "all",
+        usage: usageOrder.includes(saved.usage) ? saved.usage : "all",
+        direction: ["zh-en", "en-zh", "mixed"].includes(saved.direction) ? saved.direction : "zh-en",
+        starOnly: Boolean(saved.starOnly),
+        shuffle: false,
+        revealed: false,
+        currentId: byId.has(saved.currentId) ? saved.currentId : normalPoints[0].id,
+        lastAction: null,
+        search: "",
+        listLimit: 30,
+      };
+      let queue = [];
+      let cursor = 0;
+      let toastTimer = 0;
+
+      const el = {
+        studyTab: document.getElementById("study-tab"),
+        listTab: document.getElementById("list-tab"),
+        studyPanel: document.getElementById("study-panel"),
+        listPanel: document.getElementById("list-panel"),
+        categorySelect: document.getElementById("category-select"),
+        usageSelect: document.getElementById("usage-select"),
+        directionButtons: Array.from(document.querySelectorAll("[data-direction]")),
+        shuffleButton: document.getElementById("shuffle-button"),
+        starFilterButton: document.getElementById("star-filter-button"),
+        scopeLabel: document.getElementById("scope-label"),
+        undoButton: document.getElementById("undo-button"),
+        flashcard: document.getElementById("flashcard"),
+        categoryChip: document.getElementById("category-chip"),
+        usageChip: document.getElementById("usage-chip"),
+        starCurrentButton: document.getElementById("star-current-button"),
+        promptLabel: document.getElementById("prompt-label"),
+        promptText: document.getElementById("prompt-text"),
+        cardHint: document.getElementById("card-hint"),
+        answerZone: document.getElementById("answer-zone"),
+        answerLabel: document.getElementById("answer-label"),
+        answerText: document.getElementById("answer-text"),
+        speakButton: document.getElementById("speak-button"),
+        positionLabel: document.getElementById("position-label"),
+        statusPill: document.getElementById("status-pill"),
+        progressTrack: document.querySelector(".progress-track"),
+        progressFill: document.getElementById("progress-fill"),
+        emptyState: document.getElementById("empty-state"),
+        cardActions: document.getElementById("card-actions"),
+        revealButton: document.getElementById("reveal-button"),
+        answerActions: document.getElementById("answer-actions"),
+        reviewButton: document.getElementById("review-button"),
+        masterButton: document.getElementById("master-button"),
+        searchInput: document.getElementById("search-input"),
+        listCount: document.getElementById("list-count"),
+        phraseList: document.getElementById("phrase-list"),
+        loadMoreButton: document.getElementById("load-more-button"),
+        listEmptyState: document.getElementById("list-empty-state"),
+        globalMastered: document.getElementById("global-mastered"),
+        toast: document.getElementById("toast"),
+      };
+
+      function readSaved() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        } catch {
+          return {};
+        }
+      }
+
+      function persist() {
+        const current = currentPoint();
+        if (current) state.currentId = current.id;
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            statuses,
+            stars,
+            category: state.category,
+            usage: state.usage,
+            direction: state.direction,
+            starOnly: state.starOnly,
+            currentId: state.currentId,
+          }));
+        } catch {
+          // The page still works if private browsing blocks storage.
+        }
+      }
+
+      function currentPoint() {
+        return byId.get(queue[cursor]) || null;
+      }
+
+      function filteredPoints() {
+        return normalPoints.filter((item) =>
+          (state.category === "all" || item.category === state.category) &&
+          (state.usage === "all" || item.usage === state.usage) &&
+          (!state.starOnly || stars[item.id])
+        );
+      }
+
+      function rebuildQueue(preserveCurrent = false) {
+        const items = filteredPoints();
+        queue = items.map((item) => item.id);
+        const keepId = preserveCurrent ? state.currentId : null;
+        const keepAt = keepId ? queue.indexOf(keepId) : -1;
+        cursor = keepAt >= 0 ? keepAt : 0;
+        state.revealed = false;
+        renderAll();
+      }
+
+      function promptSide(item) {
+        if (state.direction === "en-zh") return "english";
+        if (state.direction === "mixed") {
+          let hash = 0;
+          for (const char of item.id) hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
+          return hash % 2 === 0 ? "chinese" : "english";
+        }
+        return "chinese";
+      }
+
+      function renderAll() {
+        renderFilters();
+        renderStudyCard();
+        renderList();
+        renderGlobalMastered();
+        persist();
+      }
+
+      function renderFilters() {
+        el.categorySelect.value = state.category;
+        el.usageSelect.value = state.usage;
+        el.shuffleButton.setAttribute("aria-pressed", String(state.shuffle));
+        el.starFilterButton.setAttribute("aria-pressed", String(state.starOnly));
+        el.directionButtons.forEach((button) => {
+          button.setAttribute("aria-pressed", String(button.dataset.direction === state.direction));
+        });
+      }
+
+      function renderStudyCard() {
+        const item = currentPoint();
+        const hasItems = Boolean(item);
+        el.flashcard.hidden = !hasItems;
+        el.emptyState.hidden = hasItems;
+        el.cardActions.hidden = !hasItems;
+
+        if (!hasItems) {
+          el.scopeLabel.textContent = "筛选范围内没有条目";
+          return;
+        }
+
+        const side = promptSide(item);
+        const prompt = side === "chinese" ? item.chinese : item.english;
+        const answer = side === "chinese" ? item.english : item.chinese;
+        const status = statuses[item.id] || "unstarted";
+        const filtered = filteredPoints();
+        const mastered = filtered.filter((point) => statuses[point.id] === "mastered").length;
+        const percent = filtered.length ? Math.round(mastered / filtered.length * 100) : 0;
+
+        el.scopeLabel.textContent = `${state.category === "all" ? "全部" : state.category} · ${state.usage === "all" ? "全部用法" : state.usage} · ${filtered.length} 条`;
+        el.categoryChip.textContent = item.category;
+        el.usageChip.textContent = item.usage;
+        el.usageChip.className = `chip usage-chip usage-${{ "万能论证短句": "short", "观点短语": "opinion", "结果分析·利": "benefit", "结果分析·弊": "drawback", "原因分析": "reason" }[item.usage]}`;
+        el.starCurrentButton.setAttribute("aria-pressed", String(Boolean(stars[item.id])));
+        el.starCurrentButton.setAttribute("aria-label", stars[item.id] ? "取消重点标记" : "标记为重点");
+        el.promptLabel.textContent = side === "chinese" ? "中文 → 英文" : "英文 → 中文";
+        el.promptText.textContent = prompt;
+        el.promptText.classList.toggle("english-prompt", side === "english");
+        el.answerLabel.textContent = side === "chinese" ? "英文表达" : "中文表达";
+        el.answerText.textContent = answer;
+        el.answerText.classList.toggle("english-answer", side === "english");
+        el.answerZone.hidden = !state.revealed;
+        el.revealButton.hidden = state.revealed;
+        el.answerActions.hidden = !state.revealed;
+        el.cardHint.textContent = state.revealed ? "答案已显示，选择你对这张卡的掌握程度" : "点按卡片或按空格查看答案";
+        el.answerZone.setAttribute("aria-live", "polite");
+        el.speakButton.hidden = !state.revealed || (side !== "chinese");
+        el.positionLabel.textContent = `第 ${cursor + 1} / ${queue.length} 张`;
+        el.statusPill.dataset.status = status;
+        el.statusPill.textContent = status === "mastered" ? "已掌握" : status === "reviewing" ? "待复习" : "未开始";
+        el.progressTrack.setAttribute("aria-valuenow", String(percent));
+        el.progressTrack.setAttribute("aria-valuetext", `筛选范围已掌握 ${mastered} / ${filtered.length}`);
+        el.progressFill.style.width = `${percent}%`;
+        el.undoButton.hidden = !state.lastAction;
+      }
+
+      function renderGlobalMastered() {
+        const count = normalPoints.filter((item) => statuses[item.id] === "mastered").length;
+        el.globalMastered.textContent = String(count);
+      }
+
+      function renderList() {
+        const base = filteredPoints();
+        const query = state.search.trim().toLowerCase();
+        const items = query ? base.filter((item) =>
+          item.chinese.toLowerCase().includes(query) ||
+          item.english.toLowerCase().includes(query) ||
+          item.category.includes(query) ||
+          item.usage.includes(query)
+        ) : base;
+        const visible = items.slice(0, state.listLimit);
+        el.listCount.textContent = query ? `找到 ${items.length} 条` : `共 ${items.length} 条`;
+        el.phraseList.replaceChildren();
+        const fragment = document.createDocumentFragment();
+
+        for (const item of visible) {
+          const row = document.createElement("button");
+          row.type = "button";
+          row.className = "phrase-row";
+          row.dataset.id = item.id;
+          row.setAttribute("aria-label", `背诵：${item.chinese}`);
+
+          const dot = document.createElement("span");
+          dot.className = `row-status ${statuses[item.id] || ""}`;
+          dot.setAttribute("aria-hidden", "true");
+
+          const copy = document.createElement("span");
+          copy.className = "row-copy";
+          const meta = document.createElement("span");
+          meta.className = "row-meta";
+          meta.textContent = `${item.category} · ${item.usage} · 第 ${item.page} 页`;
+          const chinese = document.createElement("span");
+          chinese.className = "row-chinese";
+          chinese.textContent = item.chinese;
+          const english = document.createElement("span");
+          english.className = "row-english";
+          english.textContent = item.english;
+          copy.append(meta, chinese, english);
+
+          const star = document.createElement("span");
+          star.className = `row-star${stars[item.id] ? " active" : ""}`;
+          star.textContent = "★";
+          star.setAttribute("aria-hidden", "true");
+          row.append(dot, copy, star);
+          fragment.append(row);
+        }
+
+        el.phraseList.append(fragment);
+        el.listEmptyState.hidden = items.length > 0;
+        el.loadMoreButton.hidden = visible.length >= items.length;
+        el.loadMoreButton.textContent = `显示更多（剩余 ${Math.max(0, items.length - visible.length)} 条）`;
+      }
+
+      function toggleRevealed() {
+        if (!currentPoint()) return;
+        state.revealed = !state.revealed;
+        renderStudyCard();
+      }
+
+      function advance(nextStatus) {
+        const item = currentPoint();
+        if (!item) return;
+        const previousStatus = statuses[item.id] || null;
+        const previousCursor = cursor;
+        state.lastAction = { id: item.id, previousStatus, previousCursor };
+        statuses[item.id] = nextStatus;
+        state.revealed = false;
+
+        if (state.shuffle && queue.length > 1) {
+          let next = cursor;
+          while (next === cursor) next = Math.floor(Math.random() * queue.length);
+          cursor = next;
+        } else {
+          cursor = (cursor + 1) % queue.length;
+        }
+        state.currentId = queue[cursor];
+        renderAll();
+        showToast(nextStatus === "mastered" ? "已标记掌握，进入下一张" : "已加入待复习，进入下一张");
+      }
+
+      function undo() {
+        if (!state.lastAction) return;
+        const action = state.lastAction;
+        if (action.previousStatus) statuses[action.id] = action.previousStatus;
+        else delete statuses[action.id];
+        state.currentId = action.id;
+        const at = queue.indexOf(action.id);
+        if (at >= 0) cursor = at;
+        state.revealed = true;
+        state.lastAction = null;
+        renderAll();
+        showToast("已撤回上一步");
+      }
+
+      function toggleStar(id) {
+        if (stars[id]) delete stars[id];
+        else stars[id] = true;
+        persist();
+        if (state.starOnly) {
+          rebuildQueue(false);
+        } else {
+          renderStudyCard();
+          renderList();
+        }
+        showToast(stars[id] ? "已标为重点" : "已取消重点");
+      }
+
+      function goToStudy(id) {
+        if (!queue.includes(id)) {
+          state.category = "all";
+          state.usage = "all";
+          state.starOnly = false;
+          rebuildQueue(false);
+        }
+        const at = queue.indexOf(id);
+        if (at >= 0) cursor = at;
+        state.currentId = id;
+        state.revealed = false;
+        setView("study");
+        renderAll();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function setView(view) {
+        const isStudy = view === "study";
+        el.studyTab.setAttribute("aria-selected", String(isStudy));
+        el.listTab.setAttribute("aria-selected", String(!isStudy));
+        el.studyPanel.hidden = !isStudy;
+        el.listPanel.hidden = isStudy;
+      }
+
+      function speakEnglish() {
+        const item = currentPoint();
+        if (!item || !("speechSynthesis" in window)) {
+          showToast("当前浏览器不支持朗读");
+          return;
+        }
+        speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(item.english);
+        utterance.lang = "en-US";
+        utterance.rate = 0.88;
+        speechSynthesis.speak(utterance);
+      }
+
+      function showToast(message) {
+        clearTimeout(toastTimer);
+        el.toast.textContent = message;
+        el.toast.classList.add("show");
+        toastTimer = window.setTimeout(() => el.toast.classList.remove("show"), 1700);
+      }
+
+      function setupOptions() {
+        const categoryOptions = [new Option("全部话题", "all"), ...categories.map((name) => new Option(name, name))];
+        const usageOptions = [new Option("全部用法", "all"), ...usageOrder.map((name) => new Option(name, name))];
+        el.categorySelect.append(...categoryOptions);
+        el.usageSelect.append(...usageOptions);
+      }
+
+      function bindEvents() {
+        el.studyTab.addEventListener("click", () => setView("study"));
+        el.listTab.addEventListener("click", () => setView("list"));
+
+        el.categorySelect.addEventListener("change", () => {
+          state.category = el.categorySelect.value;
+          state.currentId = "";
+          rebuildQueue(false);
+        });
+        el.usageSelect.addEventListener("change", () => {
+          state.usage = el.usageSelect.value;
+          state.currentId = "";
+          rebuildQueue(false);
+        });
+        el.directionButtons.forEach((button) => {
+          button.addEventListener("click", () => {
+            state.direction = button.dataset.direction;
+            state.revealed = false;
+            renderAll();
+          });
+        });
+        el.shuffleButton.addEventListener("click", () => {
+          state.shuffle = !state.shuffle;
+          if (state.shuffle && queue.length > 1) {
+            const current = queue[cursor];
+            for (let i = queue.length - 1; i > 0; i -= 1) {
+              const j = Math.floor(Math.random() * (i + 1));
+              [queue[i], queue[j]] = [queue[j], queue[i]];
+            }
+            cursor = queue.indexOf(current);
+          }
+          state.revealed = false;
+          renderAll();
+          showToast(state.shuffle ? "已开启随机抽背" : "已恢复顺序抽背");
+        });
+        el.starFilterButton.addEventListener("click", () => {
+          state.starOnly = !state.starOnly;
+          state.currentId = "";
+          rebuildQueue(false);
+          showToast(state.starOnly ? "只看重点" : "显示全部条目");
+        });
+        el.flashcard.addEventListener("click", (event) => {
+          if (!event.target.closest("button")) toggleRevealed();
+        });
+        el.flashcard.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" && !event.target.closest("button")) {
+            event.preventDefault();
+            toggleRevealed();
+          }
+        });
+        el.revealButton.addEventListener("click", toggleRevealed);
+        el.reviewButton.addEventListener("click", () => advance("reviewing"));
+        el.masterButton.addEventListener("click", () => advance("mastered"));
+        el.undoButton.addEventListener("click", undo);
+        el.starCurrentButton.addEventListener("click", () => {
+          const item = currentPoint();
+          if (item) toggleStar(item.id);
+        });
+        el.speakButton.addEventListener("click", speakEnglish);
+
+        el.searchInput.addEventListener("input", () => {
+          state.search = el.searchInput.value;
+          state.listLimit = 30;
+          renderList();
+        });
+        el.loadMoreButton.addEventListener("click", () => {
+          state.listLimit += 30;
+          renderList();
+        });
+        el.phraseList.addEventListener("click", (event) => {
+          const row = event.target.closest(".phrase-row");
+          if (row) goToStudy(row.dataset.id);
+        });
+
+        document.addEventListener("keydown", (event) => {
+          if (!el.studyPanel.hidden === false || document.activeElement?.matches("input, select, textarea")) return;
+          if (event.code === "Space") {
+            event.preventDefault();
+            toggleRevealed();
+          } else if (state.revealed && event.key === "ArrowLeft") {
+            event.preventDefault();
+            advance("reviewing");
+          } else if (state.revealed && event.key === "ArrowRight") {
+            event.preventDefault();
+            advance("mastered");
+          } else if (event.key.toLowerCase() === "s") {
+            const item = currentPoint();
+            if (item) toggleStar(item.id);
+          }
+        });
+
+        let touchStartX = null;
+        el.flashcard.addEventListener("touchstart", (event) => {
+          touchStartX = event.changedTouches[0]?.clientX ?? null;
+        }, { passive: true });
+        el.flashcard.addEventListener("touchend", (event) => {
+          if (touchStartX === null || !state.revealed) return;
+          const endX = event.changedTouches[0]?.clientX ?? touchStartX;
+          const distance = endX - touchStartX;
+          touchStartX = null;
+          if (Math.abs(distance) < 70) return;
+          if (navigator.vibrate) navigator.vibrate(12);
+          advance(distance < 0 ? "reviewing" : "mastered");
+        }, { passive: true });
+      }
+
+      setupOptions();
+      bindEvents();
+      rebuildQueue(true);
+      setView("study");
+    })();
+  </script>
+</body>
+</html>
